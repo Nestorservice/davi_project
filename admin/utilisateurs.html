@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Utilisateurs | ServerSmart Administration</title>
+    <link rel="stylesheet" type="text/css" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/bistro-icons.css">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <link rel="stylesheet" type="text/css" href="../css/server-smart.css">
+    <link rel="shortcut icon" href="../images/favicon.png">
+</head>
+
+<body style="background: #f6f6f6;">
+
+    <!-- Admin Sidebar -->
+    <div class="admin-sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Bistro" style="max-width: 120px;">
+            </a>
+        </div>
+
+        <ul class="nav-menu">
+            <li>
+                <a href="index.html">
+                    <i class="fa fa-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="menu.html">
+                    <i class="fa fa-cutlery"></i>
+                    <span>Gestion Menu</span>
+                </a>
+            </li>
+            <li>
+                <a href="stocks.html">
+                    <i class="fa fa-cubes"></i>
+                    <span>Stocks</span>
+                </a>
+            </li>
+            <li>
+                <a href="statistiques.html">
+                    <i class="fa fa-bar-chart"></i>
+                    <span>Statistiques</span>
+                </a>
+            </li>
+            <li>
+                <a href="qrcodes.html">
+                    <i class="fa fa-qrcode"></i>
+                    <span>QR Codes</span>
+                </a>
+            </li>
+            <li>
+                <a href="tables.html">
+                    <i class="fa fa-th-large"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="utilisateurs.html">
+                    <i class="fa fa-users"></i>
+                    <span>Utilisateurs</span>
+                </a>
+            </li>
+            <li style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                <a href="../index.html">
+                    <i class="fa fa-arrow-left"></i>
+                    <span>Retour Site</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Admin Content -->
+    <div class="admin-content">
+        <!-- Header -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <div>
+                <h1 style="font-family: 'BebasRegular'; font-size: 36px; margin: 0;">
+                    <i class="fa fa-users" style="color: #e25111;"></i> &nbsp; Gestion des Utilisateurs
+                </h1>
+                <p style="color: #666; margin: 5px 0 0;">Gérez le personnel et les accès au système</p>
+            </div>
+            <button class="btn-common" onclick="showUserModal()">
+                <i class="fa fa-plus"></i> &nbsp; Ajouter Utilisateur
+            </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row" style="margin-bottom: 30px;">
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="fa fa-users"></i>
+                    </div>
+                    <div class="stat-number" id="total-users">8</div>
+                    <div class="stat-label">Utilisateurs Totaux</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="fa fa-check-circle"></i>
+                    </div>
+                    <div class="stat-number" id="active-users">6</div>
+                    <div class="stat-label">Actifs</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="fa fa-clock-o"></i>
+                    </div>
+                    <div class="stat-number" id="online-users">4</div>
+                    <div class="stat-label">En Ligne</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon info">
+                        <i class="fa fa-shield"></i>
+                    </div>
+                    <div class="stat-number" id="admin-users">2</div>
+                    <div class="stat-label">Administrateurs</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="admin-table">
+            <div class="table-header">
+                <h3>Liste des Utilisateurs</h3>
+                <input type="text" class="form-control" placeholder="Rechercher..."
+                    style="width: 250px; height: 40px; border-radius: 20px;" oninput="filterUsers(this.value)">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Utilisateur</th>
+                        <th>Rôle</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Statut</th>
+                        <th>Dernière Connexion</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table-body">
+                    <!-- Users will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Roles Section -->
+        <div class="row" style="margin-top: 40px;">
+            <div class="col-md-12">
+                <h3 style="font-family: 'BebasRegular'; font-size: 28px; margin-bottom: 25px;">
+                    <i class="fa fa-key" style="color: #e25111;"></i> &nbsp; Rôles et Permissions
+                </h3>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div
+                    style="background: linear-gradient(135deg, #e25111 0%, #c94410 100%); border-radius: 15px; padding: 25px; color: #fff; margin-bottom: 20px;">
+                    <h4 style="font-family: 'BebasRegular'; font-size: 24px; margin-bottom: 15px;">
+                        <i class="fa fa-shield"></i> &nbsp; Admin
+                    </h4>
+                    <ul style="list-style: none; padding: 0; font-size: 13px;">
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Toutes les permissions</li>
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Gestion utilisateurs</li>
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Statistiques</li>
+                        <li><i class="fa fa-check"></i> &nbsp; Configuration</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div
+                    style="background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); border-radius: 15px; padding: 25px; color: #fff; margin-bottom: 20px;">
+                    <h4 style="font-family: 'BebasRegular'; font-size: 24px; margin-bottom: 15px;">
+                        <i class="fa fa-fire"></i> &nbsp; Cuisinier
+                    </h4>
+                    <ul style="list-style: none; padding: 0; font-size: 13px;">
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Dashboard cuisine</li>
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Gestion commandes</li>
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Consulter menu</li>
+                        <li><i class="fa fa-times"></i> &nbsp; Pas de stats</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div
+                    style="background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%); border-radius: 15px; padding: 25px; color: #fff; margin-bottom: 20px;">
+                    <h4 style="font-family: 'BebasRegular'; font-size: 24px; margin-bottom: 15px;">
+                        <i class="fa fa-user"></i> &nbsp; Serveur
+                    </h4>
+                    <ul style="list-style: none; padding: 0; font-size: 13px;">
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Dashboard serveur</li>
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Voir notifications</li>
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Gérer tables</li>
+                        <li><i class="fa fa-times"></i> &nbsp; Pas de menu</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div
+                    style="background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%); border-radius: 15px; padding: 25px; color: #000; margin-bottom: 20px;">
+                    <h4 style="font-family: 'BebasRegular'; font-size: 24px; margin-bottom: 15px;">
+                        <i class="fa fa-money"></i> &nbsp; Caissier
+                    </h4>
+                    <ul style="list-style: none; padding: 0; font-size: 13px;">
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Dashboard caisse</li>
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Encaissements</li>
+                        <li style="margin-bottom: 8px;"><i class="fa fa-check"></i> &nbsp; Rapport jour</li>
+                        <li><i class="fa fa-times"></i> &nbsp; Stats limitées</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Modal -->
+    <div class="modal fade modal-ServerSmart" id="userModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title" id="user-modal-title">Ajouter un Utilisateur</h4>
+                </div>
+                <div class="modal-body">
+                    <form id="user-form">
+                        <input type="hidden" id="user-id">
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-family: 'BebasRegular'; font-size: 18px;">Prénom</label>
+                                    <input type="text" class="form-control" id="user-firstname" required
+                                        style="height: 50px; border-radius: 10px;">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-family: 'BebasRegular'; font-size: 18px;">Nom</label>
+                                    <input type="text" class="form-control" id="user-lastname" required
+                                        style="height: 50px; border-radius: 10px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-family: 'BebasRegular'; font-size: 18px;">Email</label>
+                                    <input type="email" class="form-control" id="user-email" required
+                                        style="height: 50px; border-radius: 10px;">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-family: 'BebasRegular'; font-size: 18px;">Téléphone</label>
+                                    <input type="tel" class="form-control" id="user-phone"
+                                        style="height: 50px; border-radius: 10px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-family: 'BebasRegular'; font-size: 18px;">Rôle</label>
+                                    <select class="form-control" id="user-role" required
+                                        style="height: 50px; border-radius: 10px;">
+                                        <option value="">Sélectionner</option>
+                                        <option value="admin">Administrateur</option>
+                                        <option value="cuisinier">Cuisinier</option>
+                                        <option value="serveur">Serveur</option>
+                                        <option value="caissier">Caissier</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-family: 'BebasRegular'; font-size: 18px;">Statut</label>
+                                    <select class="form-control" id="user-status"
+                                        style="height: 50px; border-radius: 10px;">
+                                        <option value="active">Actif</option>
+                                        <option value="inactive">Inactif</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="password-group">
+                            <label style="font-family: 'BebasRegular'; font-size: 18px;">Mot de Passe</label>
+                            <input type="password" class="form-control" id="user-password"
+                                style="height: 50px; border-radius: 10px;">
+                            <small class="text-muted">Laisser vide pour garder le mot de passe actuel</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn-common" onclick="saveUser()">
+                        <i class="fa fa-check"></i> &nbsp; Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/jquery-2.2.3.js" type="text/javascript"></script>
+    <script src="../js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="../js/server-smart.js" type="text/javascript"></script>
+    <script>
+        // Sample users data
+        const usersData = [
+            { id: 1, firstname: 'Jean', lastname: 'Dupont', email: 'jean.dupont@bistro.ci', phone: '07 12 34 56 78', role: 'admin', status: 'active', online: true, lastLogin: 'Maintenant' },
+            { id: 2, firstname: 'Marie', lastname: 'Kouassi', email: 'marie.k@bistro.ci', phone: '07 23 45 67 89', role: 'admin', status: 'active', online: true, lastLogin: 'Il y a 10 min' },
+            { id: 3, firstname: 'Konan', lastname: 'Yao', email: 'konan.y@bistro.ci', phone: '07 34 56 78 90', role: 'cuisinier', status: 'active', online: true, lastLogin: 'Il y a 30 min' },
+            { id: 4, firstname: 'Fatou', lastname: 'Diallo', email: 'fatou.d@bistro.ci', phone: '07 45 67 89 01', role: 'cuisinier', status: 'active', online: false, lastLogin: 'Hier' },
+            { id: 5, firstname: 'Aminata', lastname: 'Traoré', email: 'aminata.t@bistro.ci', phone: '07 56 78 90 12', role: 'serveur', status: 'active', online: true, lastLogin: 'Il y a 5 min' },
+            { id: 6, firstname: 'Ibrahim', lastname: 'Koné', email: 'ibrahim.k@bistro.ci', phone: '07 67 89 01 23', role: 'serveur', status: 'active', online: false, lastLogin: 'Il y a 2h' },
+            { id: 7, firstname: 'Awa', lastname: 'Coulibaly', email: 'awa.c@bistro.ci', phone: '07 78 90 12 34', role: 'caissier', status: 'active', online: true, lastLogin: 'Il y a 15 min' },
+            { id: 8, firstname: 'Paul', lastname: 'N\'Guessan', email: 'paul.n@bistro.ci', phone: '07 89 01 23 45', role: 'serveur', status: 'inactive', online: false, lastLogin: 'Il y a 1 mois' }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function () {
+            renderUsersTable();
+        });
+
+        function renderUsersTable() {
+            const tbody = document.getElementById('users-table-body');
+
+            tbody.innerHTML = usersData.map(user => {
+                const roleColors = {
+                    'admin': '#e25111',
+                    'cuisinier': '#17a2b8',
+                    'serveur': '#28a745',
+                    'caissier': '#ffc107'
+                };
+
+                const roleNames = {
+                    'admin': 'Admin',
+                    'cuisinier': 'Cuisinier',
+                    'serveur': 'Serveur',
+                    'caissier': 'Caissier'
+                };
+
+                const initials = user.firstname[0] + user.lastname[0];
+
+                return `
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div style="width: 45px; height: 45px; background: ${roleColors[user.role]}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'BebasRegular'; font-size: 18px; position: relative;">
+                                ${initials}
+                                ${user.online ? '<span style="position: absolute; bottom: 0; right: 0; width: 12px; height: 12px; background: #28a745; border: 2px solid #fff; border-radius: 50%;"></span>' : ''}
+                            </div>
+                            <div>
+                                <strong>${user.firstname} ${user.lastname}</strong>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span style="background: ${roleColors[user.role]}20; color: ${roleColors[user.role]}; padding: 5px 15px; border-radius: 20px; font-size: 13px; font-weight: 600;">
+                            ${roleNames[user.role]}
+                        </span>
+                    </td>
+                    <td>${user.email}</td>
+                    <td>${user.phone}</td>
+                    <td>
+                        <span class="badge-status ${user.status === 'active' ? 'badge-available' : 'badge-out-of-stock'}">
+                            ${user.status === 'active' ? 'Actif' : 'Inactif'}
+                        </span>
+                    </td>
+                    <td style="color: #999;">${user.lastLogin}</td>
+                    <td>
+                        <button class="btn-action edit" onclick="editUser(${user.id})">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button class="btn-action delete" onclick="deleteUser(${user.id})">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+            }).join('');
+        }
+
+        function showUserModal(userId = null) {
+            if (userId) {
+                const user = usersData.find(u => u.id === userId);
+                if (user) {
+                    document.getElementById('user-modal-title').textContent = 'Modifier Utilisateur';
+                    document.getElementById('user-id').value = user.id;
+                    document.getElementById('user-firstname').value = user.firstname;
+                    document.getElementById('user-lastname').value = user.lastname;
+                    document.getElementById('user-email').value = user.email;
+                    document.getElementById('user-phone').value = user.phone;
+                    document.getElementById('user-role').value = user.role;
+                    document.getElementById('user-status').value = user.status;
+                }
+            } else {
+                document.getElementById('user-modal-title').textContent = 'Ajouter un Utilisateur';
+                document.getElementById('user-form').reset();
+                document.getElementById('user-id').value = '';
+            }
+
+            $('#userModal').modal('show');
+        }
+
+        function editUser(userId) {
+            showUserModal(userId);
+        }
+
+        function saveUser() {
+            const id = document.getElementById('user-id').value;
+            const userData = {
+                id: id ? parseInt(id) : usersData.length + 1,
+                firstname: document.getElementById('user-firstname').value,
+                lastname: document.getElementById('user-lastname').value,
+                email: document.getElementById('user-email').value,
+                phone: document.getElementById('user-phone').value,
+                role: document.getElementById('user-role').value,
+                status: document.getElementById('user-status').value,
+                online: false,
+                lastLogin: 'Jamais'
+            };
+
+            if (id) {
+                const index = usersData.findIndex(u => u.id === parseInt(id));
+                if (index !== -1) {
+                    usersData[index] = { ...usersData[index], ...userData };
+                }
+                showToast('Utilisateur modifié!', 'success');
+            } else {
+                usersData.push(userData);
+                showToast('Utilisateur créé!', 'success');
+            }
+
+            $('#userModal').modal('hide');
+            renderUsersTable();
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur?')) {
+                const index = usersData.findIndex(u => u.id === userId);
+                if (index !== -1) {
+                    usersData.splice(index, 1);
+                    showToast('Utilisateur supprimé!', 'success');
+                    renderUsersTable();
+                }
+            }
+        }
+
+        function filterUsers(search) {
+            const rows = document.querySelectorAll('#users-table-body tr');
+            search = search.toLowerCase();
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(search) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+
+</html>
+

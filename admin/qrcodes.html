@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QR Codes | Server Smart Administration</title>
+    <link rel="stylesheet" type="text/css" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/bistro-icons.css">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <link rel="stylesheet" type="text/css" href="../css/server-smart.css">
+    <link rel="shortcut icon" href="../images/favicon.png">
+    <style>
+        /* Mobile responsive styles for QR page */
+        .qr-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .qr-header-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        @media (max-width: 767px) {
+            .qr-header {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .qr-header h1 {
+                font-size: 24px !important;
+            }
+
+            .qr-header-buttons {
+                justify-content: center;
+            }
+
+            .qr-header-buttons .btn-common {
+                flex: 1;
+                min-width: 140px;
+                padding: 12px 15px;
+                font-size: 13px;
+            }
+
+            .admin-content {
+                margin-left: 0 !important;
+                padding: 15px !important;
+            }
+
+            .config-card,
+            .preview-card {
+                margin-bottom: 20px;
+            }
+
+            .qr-card {
+                padding: 15px !important;
+            }
+
+            .qr-card h4 {
+                font-size: 22px !important;
+            }
+
+            .qr-card .btn-group-qr {
+                flex-wrap: wrap;
+            }
+
+            #qr-preview .preview-container {
+                padding: 15px !important;
+            }
+
+            #qr-preview img {
+                max-width: 180px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .qr-header-buttons .btn-common {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body style="background: #f6f6f6;">
+
+    <!-- Admin Sidebar -->
+    <div class="admin-sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Bistro" style="max-width: 120px;">
+            </a>
+        </div>
+
+        <ul class="nav-menu">
+            <li>
+                <a href="index.html">
+                    <i class="fa fa-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="menu.html">
+                    <i class="fa fa-cutlery"></i>
+                    <span>Gestion Menu</span>
+                </a>
+            </li>
+            <li>
+                <a href="stocks.html">
+                    <i class="fa fa-cubes"></i>
+                    <span>Stocks</span>
+                </a>
+            </li>
+            <li>
+                <a href="statistiques.html">
+                    <i class="fa fa-bar-chart"></i>
+                    <span>Statistiques</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="qrcodes.html">
+                    <i class="fa fa-qrcode"></i>
+                    <span>QR Codes</span>
+                </a>
+            </li>
+            <li>
+                <a href="tables.html">
+                    <i class="fa fa-th-large"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            <li>
+                <a href="utilisateurs.html">
+                    <i class="fa fa-users"></i>
+                    <span>Utilisateurs</span>
+                </a>
+            </li>
+            <li style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                <a href="../index.html">
+                    <i class="fa fa-arrow-left"></i>
+                    <span>Retour Site</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Admin Content -->
+    <div class="admin-content">
+        <!-- Header -->
+        <div class="qr-header">
+            <div>
+                <h1 style="font-weight: 700; font-size: 28px; margin: 0;">
+                    <i class="fa fa-qrcode" style="color: #e25111;"></i> &nbsp; Générateur QR Codes
+                </h1>
+                <p style="color: #666; margin: 5px 0 0;">Créez et imprimez des QR codes pour vos tables</p>
+            </div>
+            <div class="qr-header-buttons">
+                <button class="btn-common btn-black" onclick="printAllQR()">
+                    <i class="fa fa-print"></i> &nbsp; <span class="hidden-xs">Imprimer</span> Tout
+                </button>
+                <button class="btn-common" onclick="downloadAllQR()">
+                    <i class="fa fa-download"></i> &nbsp; <span class="hidden-xs">Télécharger</span> ZIP
+                </button>
+            </div>
+        </div>
+
+        <!-- Generator Form -->
+        <div class="row" style="margin-bottom: 40px;">
+            <div class="col-md-4">
+                <div class="config-card"
+                    style="background: #fff; border-radius: 20px; padding: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                    <h3 style="font-weight: 600; font-size: 20px; margin-bottom: 25px;">
+                        <i class="fa fa-cog" style="color: #e25111;"></i> &nbsp; Configuration
+                    </h3>
+
+                    <div class="form-group">
+                        <label style="font-weight: 600; font-size: 14px;">Nombre de Tables</label>
+                        <input type="number" class="form-control" id="num-tables" value="20" min="1" max="100"
+                            style="height: 50px; border-radius: 10px;" onchange="generateQRCodes()">
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight: 600; font-size: 14px;">URL de Base</label>
+                        <input type="text" class="form-control" id="base-url"
+                            value="https://saveursdafrique.cm/table-scan.html"
+                            style="height: 50px; border-radius: 10px;" onchange="generateQRCodes()">
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight: 600; font-size: 14px;">Taille du QR Code</label>
+                        <select class="form-control" id="qr-size" style="height: 50px; border-radius: 10px;"
+                            onchange="generateQRCodes()">
+                            <option value="150">Petit (150px)</option>
+                            <option value="200" selected>Moyen (200px)</option>
+                            <option value="300">Grand (300px)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-weight: 600; font-size: 14px;">Style</label>
+                        <select class="form-control" id="qr-style" style="height: 50px; border-radius: 10px;">
+                            <option value="standard">Standard</option>
+                            <option value="branded" selected>Avec Logo</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-common" onclick="generateQRCodes()"
+                        style="width: 100%; padding: 15px; margin-top: 10px; border-radius: 12px;">
+                        <i class="fa fa-refresh"></i> &nbsp; Régénérer
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="preview-card"
+                    style="background: #fff; border-radius: 20px; padding: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                    <h3 style="font-weight: 600; font-size: 20px; margin-bottom: 25px;">
+                        <i class="fa fa-eye" style="color: #e25111;"></i> &nbsp; Aperçu
+                    </h3>
+
+                    <div id="qr-preview" style="text-align: center;">
+                        <!-- Preview will be generated -->
+                    </div>
+
+                    <div style="margin-top: 20px; text-align: center;">
+                        <p style="color: #666;">Scannez pour tester la page de commande</p>
+                        <div
+                            style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            <input type="number" class="form-control" id="preview-table" value="1" min="1" max="100"
+                                style="width: 80px; height: 40px; border-radius: 20px; text-align: center;"
+                                onchange="updatePreview()">
+                            <a href="#" id="preview-link" target="_blank" class="btn-common"
+                                style="border-radius: 20px;">
+                                <i class="fa fa-external-link"></i> &nbsp; Ouvrir
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Codes Grid -->
+        <h3 style="font-weight: 600; font-size: 22px; margin-bottom: 25px;">
+            <i class="fa fa-th" style="color: #e25111;"></i> &nbsp; Tous les QR Codes
+        </h3>
+
+        <div class="row" id="qr-grid">
+            <!-- QR codes will be generated here -->
+        </div>
+    </div>
+
+    <script src="../js/jquery-2.2.3.js" type="text/javascript"></script>
+    <script src="../js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="../js/i18n.js" type="text/javascript"></script>
+    <script src="../js/server-smart.js" type="text/javascript"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            generateQRCodes();
+            updatePreview();
+        });
+
+        function generateQRCodes() {
+            const numTables = parseInt(document.getElementById('num-tables').value);
+            const baseUrl = document.getElementById('base-url').value;
+            const size = parseInt(document.getElementById('qr-size').value);
+
+            const grid = document.getElementById('qr-grid');
+            let html = '';
+
+            for (let i = 1; i <= numTables; i++) {
+                const url = `${baseUrl}?table=${i}`;
+                const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(url)}&bgcolor=ffffff&color=191919`;
+
+                html += `
+                <div class="col-md-3 col-sm-4 col-xs-6" style="margin-bottom: 30px;">
+                    <div class="qr-card" style="background: #fff; border-radius: 15px; padding: 20px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                        <img src="${qrUrl}" alt="QR Table ${i}" style="width: 100%; max-width: ${size}px; border-radius: 10px;">
+                        <div style="margin-top: 15px;">
+                            <h4 style="font-weight: 700; font-size: 24px; color: #e25111; margin: 0;">Table ${i}</h4>
+                        </div>
+                        <div class="btn-group-qr" style="margin-top: 15px; display: flex; gap: 8px; justify-content: center;">
+                            <button class="btn btn-sm btn-default" onclick="downloadQR(${i})" style="border-radius: 20px; padding: 8px 12px;">
+                                <i class="fa fa-download"></i>
+                            </button>
+                            <button class="btn btn-sm btn-default" onclick="printQR(${i})" style="border-radius: 20px; padding: 8px 12px;">
+                                <i class="fa fa-print"></i>
+                            </button>
+                            <a href="${url}" target="_blank" class="btn btn-sm btn-default" style="border-radius: 20px; padding: 8px 12px;">
+                                <i class="fa fa-external-link"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }
+
+            grid.innerHTML = html;
+        }
+
+        function updatePreview() {
+            const tableNum = document.getElementById('preview-table').value;
+            const baseUrl = document.getElementById('base-url').value;
+            const size = 220;
+            const url = `${baseUrl}?table=${tableNum}`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(url)}&bgcolor=ffffff&color=e25111`;
+
+            document.getElementById('qr-preview').innerHTML = `
+            <div class="preview-container" style="display: inline-block; padding: 20px; border: 3px solid #e25111; border-radius: 20px;">
+                <img src="${qrUrl}" alt="QR Preview" style="width: ${size}px; max-width: 100%; border-radius: 10px;">
+                <div style="margin-top: 15px;">
+                    <img src="../images/logo.png" alt="Logo" style="height: 35px;">
+                </div>
+                <h3 style="font-weight: 700; font-size: 32px; color: #e25111; margin: 10px 0 5px;">Table ${tableNum}</h3>
+                <p style="color: #666; font-size: 14px; margin: 0;">Scannez pour Commander</p>
+            </div>
+        `;
+
+            document.getElementById('preview-link').href = `../table-scan.html?table=${tableNum}`;
+        }
+
+        function downloadQR(tableNum) {
+            const baseUrl = document.getElementById('base-url').value;
+            const size = parseInt(document.getElementById('qr-size').value);
+            const url = `${baseUrl}?table=${tableNum}`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(url)}&bgcolor=ffffff&color=191919&format=png`;
+
+            const link = document.createElement('a');
+            link.href = qrUrl;
+            link.download = `qr-table-${tableNum}.png`;
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast(`QR Code Table ${tableNum} téléchargé!`, 'success');
+        }
+
+        function printQR(tableNum) {
+            const baseUrl = document.getElementById('base-url').value;
+            const url = `${baseUrl}?table=${tableNum}`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(url)}&bgcolor=ffffff&color=191919`;
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>QR Code - Table ${tableNum}</title>
+                    <style>
+                        body { 
+                            font-family: 'Poppins', Arial, sans-serif; 
+                            text-align: center; 
+                            padding: 50px;
+                        }
+                        .qr-container {
+                            display: inline-block;
+                            padding: 30px;
+                            border: 3px solid #e25111;
+                            border-radius: 20px;
+                        }
+                        h1 {
+                            color: #e25111;
+                            font-size: 48px;
+                            margin: 20px 0 10px;
+                        }
+                        p {
+                            color: #666;
+                            font-size: 18px;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="qr-container">
+                        <img src="${qrUrl}" alt="QR Code" style="width: 300px;">
+                        <h1>Table ${tableNum}</h1>
+                        <p>Scannez pour Commander</p>
+                        <p style="font-size: 14px; margin-top: 20px;"><strong>Saveurs d'Afrique - Bastos, Yaoundé</strong></p>
+                    </div>
+                    <script>
+                        window.onload = function() {
+                            setTimeout(function() {
+                                window.print();
+                            }, 500);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        function printAllQR() {
+            showToast('Préparation de l\'impression...', 'info');
+
+            const numTables = parseInt(document.getElementById('num-tables').value);
+            const baseUrl = document.getElementById('base-url').value;
+
+            let qrHtml = '';
+            for (let i = 1; i <= numTables; i++) {
+                const url = `${baseUrl}?table=${i}`;
+                const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}&bgcolor=ffffff&color=191919`;
+                qrHtml += `
+                    <div style="display: inline-block; width: 45%; margin: 2%; padding: 20px; border: 2px solid #e25111; border-radius: 15px; text-align: center; page-break-inside: avoid;">
+                        <img src="${qrUrl}" alt="QR Code" style="width: 180px;">
+                        <h2 style="color: #e25111; margin: 15px 0 5px; font-size: 32px;">Table ${i}</h2>
+                        <p style="color: #666; margin: 0;">Scannez pour Commander</p>
+                    </div>
+                `;
+            }
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>QR Codes - Toutes les Tables</title>
+                    <style>
+                        body {
+                            font-family: 'Poppins', Arial, sans-serif;
+                            padding: 20px;
+                        }
+                        @media print {
+                            body {
+                                padding: 0;
+                            }
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${qrHtml}
+                    <script>
+                        window.onload = function() {
+                            setTimeout(function() {
+                                window.print();
+                            }, 1000);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        function downloadAllQR() {
+            showToast('Téléchargement en cours... (ouvrez chaque QR code dans un nouvel onglet)', 'info');
+
+            const numTables = parseInt(document.getElementById('num-tables').value);
+
+            // In a real app, this would generate a ZIP file
+            setTimeout(() => {
+                showToast(`${numTables} QR codes prêts à télécharger!`, 'success');
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bienvenue - Table | Saveurs d'Afrique</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="css/bistro-icons.css">
+    <link rel="stylesheet" type="text/css" href="css/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/server-smart.css">
+    <link rel="shortcut icon" href="images/favicon.png">
+</head>
+
+<body>
+
+    <!--Loader-->
+    <div class="loader">
+        <div class="cssload-container">
+            <div class="cssload-circle"></div>
+            <div class="cssload-circle"></div>
+        </div>
+    </div>
+
+    <!-- QR Welcome Section -->
+    <section class="qr-welcome">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <div class="welcome-content">
+                        <!-- Language Switcher -->
+                        <div style="position: absolute; top: 20px; right: 20px;">
+                            <button onclick="I18n.toggleLanguage()"
+                                style="background: rgba(255,255,255,0.2); border: none; padding: 10px 15px; border-radius: 25px; color: #fff; cursor: pointer;">
+                                <span class="current-lang-flag">🇫🇷</span>
+                            </button>
+                        </div>
+
+                        <img src="images/logo.png" alt="Saveurs d'Afrique"
+                            style="margin-bottom: 30px; max-width: 150px;">
+                        <div class="table-badge" data-i18n="welcome.subtitle">Vous êtes à la</div>
+                        <div class="table-number" id="table-number">12</div>
+                        <h3 style="color: #fff; font-family: 'BebasRegular'; font-size: 28px; margin-bottom: 40px;">
+                            <span data-i18n="welcome.title">Bienvenue</span> chez <span
+                                data-i18n="restaurant.name">Saveurs d'Afrique</span>
+                        </h3>
+
+                        <a href="#" id="start-order-btn" class="btn-common btn-white"
+                            style="padding: 18px 50px; font-size: 20px;">
+                            <i class="fa fa-cutlery"></i> &nbsp; <span data-i18n="welcome.viewMenu">Voir le Menu</span>
+                        </a>
+
+                        <p style="color: rgba(255,255,255,0.7); margin-top: 40px; font-size: 14px;">
+                            <i class="fa fa-clock-o"></i> &nbsp; <span data-i18n="welcome.orderFromPhone">Commandez
+                                directement depuis votre téléphone</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="padding-half" style="background: #fff;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <h2 class="heading" style="margin-bottom: 40px;" data-i18n="welcome.howItWorks">Comment ça marche ?
+                    </h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 col-sm-4 text-center" style="padding: 30px 20px;">
+                    <div
+                        style="width: 80px; height: 80px; background: rgba(226, 81, 17, 0.1); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i class="fa fa-book" style="font-size: 36px; color: #e25111;"></i>
+                    </div>
+                    <h3 style="font-family: 'BebasRegular'; font-size: 24px; margin-bottom: 15px;"
+                        data-i18n="welcome.step1.title">1. Consultez le Menu
+                    </h3>
+                    <p style="color: #666;" data-i18n="welcome.step1.desc">Parcourez notre menu digital avec photos,
+                        descriptions et prix.</p>
+                </div>
+                <div class="col-md-4 col-sm-4 text-center" style="padding: 30px 20px;">
+                    <div
+                        style="width: 80px; height: 80px; background: rgba(226, 81, 17, 0.1); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i class="fa fa-shopping-cart" style="font-size: 36px; color: #e25111;"></i>
+                    </div>
+                    <h3 style="font-family: 'BebasRegular'; font-size: 24px; margin-bottom: 15px;"
+                        data-i18n="welcome.step2.title">2. Ajoutez au Panier
+                    </h3>
+                    <p style="color: #666;" data-i18n="welcome.step2.desc">Sélectionnez vos plats et boissons préférés.
+                    </p>
+                </div>
+                <div class="col-md-4 col-sm-4 text-center" style="padding: 30px 20px;">
+                    <div
+                        style="width: 80px; height: 80px; background: rgba(226, 81, 17, 0.1); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <i class="fa fa-credit-card" style="font-size: 36px; color: #e25111;"></i>
+                    </div>
+                    <h3 style="font-family: 'BebasRegular'; font-size: 24px; margin-bottom: 15px;"
+                        data-i18n="welcome.step3.title">3. Savourez et Payez
+                    </h3>
+                    <p style="color: #666;" data-i18n="welcome.step3.desc">Validez votre commande, savourez, puis payez
+                        après votre repas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="padding-half bg_grey">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-sm-6">
+                    <div
+                        style="background: #fff; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                        <i class="fa fa-calendar" style="font-size: 48px; color: #e25111; margin-bottom: 20px;"></i>
+                        <h3 style="font-family: 'BebasRegular'; font-size: 26px; margin-bottom: 15px;"
+                            data-i18n="welcome.reservation">Réservation</h3>
+                        <p style="color: #666; margin-bottom: 20px;" data-i18n="welcome.reservationDesc">Réservez une
+                            table pour votre prochaine visite</p>
+                        <a href="reservation.html" class="btn-common" data-i18n="welcome.reserve">Réserver</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-6">
+                    <div
+                        style="background: #fff; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                        <i class="fa fa-phone" style="font-size: 48px; color: #e25111; margin-bottom: 20px;"></i>
+                        <h3 style="font-family: 'BebasRegular'; font-size: 26px; margin-bottom: 15px;"
+                            data-i18n="welcome.assistance">Assistance</h3>
+                        <p style="color: #666; margin-bottom: 20px;" data-i18n="welcome.assistanceDesc">Besoin d'aide ?
+                            Appelez un serveur</p>
+                        <button class="btn-common" onclick="callWaiter()" data-i18n="welcome.call">Appeler</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Mini -->
+    <footer style="background: #191919; padding: 20px 0; text-align: center;">
+        <div class="container">
+            <p style="color: #aaa; margin: 0;" data-i18n="footer.copyright">© 2026 Saveurs d'Afrique - Système Server
+                Smart</p>
+        </div>
+    </footer>
+
+    <script src="js/jquery-2.2.3.js" type="text/javascript"></script>
+    <script src="js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="js/i18n.js" type="text/javascript"></script>
+    <script src="js/server-smart.js" type="text/javascript"></script>
+    <script>
+        // Récupérer le numéro de table depuis l'URL
+        document.addEventListener('DOMContentLoaded', function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const tableId = urlParams.get('table') || '1';
+
+            document.getElementById('table-number').textContent = tableId;
+            document.getElementById('start-order-btn').href = 'client-menu.html?table=' + tableId;
+
+            // Sauvegarder la table dans le panier
+            ServerSmart.cart.tableId = parseInt(tableId);
+            saveCart();
+
+            // Masquer le loader
+            setTimeout(function () {
+                document.querySelector('.loader').style.display = 'none';
+            }, 500);
+        });
+
+        function callWaiter() {
+            alert(I18n.t('misc.waiterCalled', 'Un serveur a été notifié et viendra vous aider dans quelques instants.'));
+        }
+    </script>
+</body>
+
+</html>

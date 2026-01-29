@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Réservation | ServerSmart Restaurant</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="css/bistro-icons.css">
+    <link rel="stylesheet" type="text/css" href="css/animate.min.css">
+    <link rel="stylesheet" type="text/css" href="css/navigation.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/server-smart.css">
+    <link rel="shortcut icon" href="images/favicon.png">
+</head>
+
+<body>
+
+    <!--Loader-->
+    <div class="loader">
+        <div class="cssload-container">
+            <div class="cssload-circle"></div>
+            <div class="cssload-circle"></div>
+        </div>
+    </div>
+
+    <!--Topbar-->
+    <div class="topbar">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <p class="pull-left hidden-xs">Bistro Restaurant - Le Meilleur en Ville</p>
+                    <p class="pull-right"><i class="fa fa-phone"></i> Appelez-nous: +225 07 XX XX XX XX</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Header-->
+    <header id="main-navigation" style="position: relative; margin-top: 0;">
+        <div id="navigation" style="background-color: rgba(0, 0, 0, 0.9);">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <nav class="navbar navbar-default">
+                            <div class="navbar-header">
+                                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+                                    data-target="#fixed-collapse-navbar" aria-expanded="false">
+                                    <span class="icon-bar top-bar"></span>
+                                    <span class="icon-bar middle-bar"></span>
+                                    <span class="icon-bar bottom-bar"></span>
+                                </button>
+                                <a class="navbar-brand" href="index.html"><img src="images/logo.png" alt="logo"
+                                        class="img-responsive"></a>
+                            </div>
+                            <div id="fixed-collapse-navbar" class="navbar-collapse collapse navbar-right">
+                                <ul class="nav navbar-nav">
+                                    <li><a href="index.html">Accueil</a></li>
+                                    <li><a href="food.html">Notre Carte</a></li>
+                                    <li><a href="about.html">À Propos</a></li>
+                                    <li class="active"><a href="reservation.html">Réservation</a></li>
+                                    <li><a href="location.html">Contact</a></li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section
+        style="background: url('images/banner2.jpg') center center / cover no-repeat; padding: 120px 0 80px; position: relative;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6);"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <h1 style="font-family: 'BebasRegular'; font-size: 56px; margin-bottom: 15px;">Réservation</h1>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 18px;">Réservez votre table pour une expérience
+                        culinaire inoubliable</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Form -->
+    <section class="padding" style="background: #f6f6f6;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-7">
+                    <div
+                        style="background: #fff; border-radius: 20px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                        <h2 style="font-family: 'BebasRegular'; font-size: 36px; margin-bottom: 30px;">
+                            <i class="fa fa-calendar" style="color: #e25111;"></i> &nbsp; Réserver une Table
+                        </h2>
+
+                        <form id="reservation-form">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label style="font-family: 'BebasRegular'; font-size: 18px; color: #333;">Nom
+                                            Complet</label>
+                                        <input type="text" class="form-control" placeholder="Votre nom" required
+                                            style="height: 50px; border-radius: 10px; border: 2px solid #eee;">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label
+                                            style="font-family: 'BebasRegular'; font-size: 18px; color: #333;">Téléphone</label>
+                                        <input type="tel" class="form-control" placeholder="Votre numéro" required
+                                            style="height: 50px; border-radius: 10px; border: 2px solid #eee;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label
+                                            style="font-family: 'BebasRegular'; font-size: 18px; color: #333;">Date</label>
+                                        <input type="date" class="form-control" required
+                                            style="height: 50px; border-radius: 10px; border: 2px solid #eee;">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label
+                                            style="font-family: 'BebasRegular'; font-size: 18px; color: #333;">Heure</label>
+                                        <select class="form-control" required
+                                            style="height: 50px; border-radius: 10px; border: 2px solid #eee;">
+                                            <option value="">Choisir une heure</option>
+                                            <option>11:00</option>
+                                            <option>11:30</option>
+                                            <option>12:00</option>
+                                            <option>12:30</option>
+                                            <option>13:00</option>
+                                            <option>13:30</option>
+                                            <option>19:00</option>
+                                            <option>19:30</option>
+                                            <option>20:00</option>
+                                            <option>20:30</option>
+                                            <option>21:00</option>
+                                            <option>21:30</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label style="font-family: 'BebasRegular'; font-size: 18px; color: #333;">Nombre
+                                            de Personnes</label>
+                                        <select class="form-control" required
+                                            style="height: 50px; border-radius: 10px; border: 2px solid #eee;">
+                                            <option value="">Sélectionner</option>
+                                            <option>1 personne</option>
+                                            <option>2 personnes</option>
+                                            <option>3 personnes</option>
+                                            <option>4 personnes</option>
+                                            <option>5 personnes</option>
+                                            <option>6 personnes</option>
+                                            <option>7-10 personnes</option>
+                                            <option>Plus de 10 personnes</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label
+                                            style="font-family: 'BebasRegular'; font-size: 18px; color: #333;">Occasion</label>
+                                        <select class="form-control"
+                                            style="height: 50px; border-radius: 10px; border: 2px solid #eee;">
+                                            <option value="">Optionnel</option>
+                                            <option>Déjeuner d'affaires</option>
+                                            <option>Anniversaire</option>
+                                            <option>Rendez-vous romantique</option>
+                                            <option>Fête de famille</option>
+                                            <option>Autre</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label style="font-family: 'BebasRegular'; font-size: 18px; color: #333;">Demandes
+                                    Spéciales</label>
+                                <textarea class="form-control" rows="4"
+                                    placeholder="Allergies, préférences de place, etc."
+                                    style="border-radius: 10px; border: 2px solid #eee;"></textarea>
+                            </div>
+
+                            <!-- Pré-commande Option -->
+                            <div
+                                style="background: rgba(226, 81, 17, 0.1); border-radius: 15px; padding: 20px; margin-bottom: 25px;">
+                                <div class="checkbox" style="margin: 0;">
+                                    <label style="font-size: 16px;">
+                                        <input type="checkbox" id="preorder-check" onchange="togglePreorder()">
+                                        <strong>Je souhaite pré-commander mes plats</strong>
+                                        <span
+                                            style="display: block; color: #666; font-size: 13px; margin-top: 5px;">Gagnez
+                                            du temps à votre arrivée en commandant à l'avance</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Pre-order Section -->
+                            <div id="preorder-section" style="display: none; margin-bottom: 25px;">
+                                <h4 style="font-family: 'BebasRegular'; font-size: 22px; margin-bottom: 15px;">
+                                    Choisissez vos Plats</h4>
+                                <a href="client-menu.html?preorder=true" class="btn-common"
+                                    style="margin-bottom: 15px;">
+                                    <i class="fa fa-cutlery"></i> &nbsp; Voir le Menu
+                                </a>
+                                <p style="color: #666; font-size: 13px;">Le lien vous permettra de sélectionner vos
+                                    plats. Vous pourrez modifier votre pré-commande sur place.</p>
+                            </div>
+
+                            <button type="submit" class="btn-common"
+                                style="width: 100%; padding: 18px; font-size: 20px;">
+                                <i class="fa fa-check"></i> &nbsp; Confirmer la Réservation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <!-- Info Box -->
+                    <div
+                        style="background: #fff; border-radius: 20px; padding: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                        <h3 style="font-family: 'BebasRegular'; font-size: 28px; margin-bottom: 25px;">Informations</h3>
+
+                        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                            <div
+                                style="width: 50px; height: 50px; background: rgba(226, 81, 17, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                <i class="fa fa-clock-o" style="font-size: 22px; color: #e25111;"></i>
+                            </div>
+                            <div>
+                                <strong>Horaires d'Ouverture</strong>
+                                <p style="margin: 0; color: #666; font-size: 14px;">Lun - Sam: 11h00 - 23h00<br>Dim:
+                                    12h00 - 22h00</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                            <div
+                                style="width: 50px; height: 50px; background: rgba(226, 81, 17, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                <i class="fa fa-map-marker" style="font-size: 22px; color: #e25111;"></i>
+                            </div>
+                            <div>
+                                <strong>Adresse</strong>
+                                <p style="margin: 0; color: #666; font-size: 14px;">Cocody, Rue des Jardins<br>Abidjan,
+                                    Côte d'Ivoire</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center;">
+                            <div
+                                style="width: 50px; height: 50px; background: rgba(226, 81, 17, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                <i class="fa fa-phone" style="font-size: 22px; color: #e25111;"></i>
+                            </div>
+                            <div>
+                                <strong>Téléphone</strong>
+                                <p style="margin: 0; color: #666; font-size: 14px;">+225 07 XX XX XX XX</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Why Reserve -->
+                    <div
+                        style="background: linear-gradient(135deg, #e25111 0%, #c94410 100%); border-radius: 20px; padding: 30px; color: #fff;">
+                        <h3 style="font-family: 'BebasRegular'; font-size: 28px; margin-bottom: 20px;">Pourquoi Réserver
+                            ?</h3>
+
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="display: flex; align-items: center; margin-bottom: 15px;">
+                                <i class="fa fa-check-circle" style="font-size: 20px; margin-right: 15px;"></i>
+                                Table garantie à votre arrivée
+                            </li>
+                            <li style="display: flex; align-items: center; margin-bottom: 15px;">
+                                <i class="fa fa-check-circle" style="font-size: 20px; margin-right: 15px;"></i>
+                                Service prioritaire
+                            </li>
+                            <li style="display: flex; align-items: center; margin-bottom: 15px;">
+                                <i class="fa fa-check-circle" style="font-size: 20px; margin-right: 15px;"></i>
+                                Pré-commande disponible
+                            </li>
+                            <li style="display: flex; align-items: center;">
+                                <i class="fa fa-check-circle" style="font-size: 20px; margin-right: 15px;"></i>
+                                Confirmation par SMS
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--Footer-->
+    <footer class="padding-top bg_black">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 col-sm-6 footer_column">
+                    <h4 class="heading">Bistro Restaurant</h4>
+                    <hr class="half_space">
+                    <p>Une expérience culinaire exceptionnelle avec des plats préparés avec passion et des ingrédients
+                        de qualité.</p>
+                </div>
+                <div class="col-md-4 col-sm-6 footer_column">
+                    <h4 class="heading">Liens Rapides</h4>
+                    <hr class="half_space">
+                    <ul class="widget_links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="food.html">Notre Carte</a></li>
+                        <li><a href="reservation.html">Réservation</a></li>
+                        <li><a href="location.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-sm-6 footer_column">
+                    <h4 class="heading">Suivez-nous</h4>
+                    <hr class="half_space">
+                    <ul class="social_icon">
+                        <li><a href="#" class="facebook"><i class="fa fa-facebook"></i></a></li>
+                        <li><a href="#" class="twitter"><i class="fa fa-instagram"></i></a></li>
+                        <li><a href="#" class="google"><i class="fa fa-whatsapp"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="copyright clearfix">
+                        <p>© 2026 Bistro Restaurant - Système ServerSmart. Tous droits réservés.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" id="back-top"><i class="fa fa-angle-up fa-2x"></i></a>
+
+    <script src="js/jquery-2.2.3.js" type="text/javascript"></script>
+    <script src="js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="js/i18n.js" type="text/javascript"></script>
+    <script src="js/server-smart.js" type="text/javascript"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Masquer le loader
+            setTimeout(function () {
+                document.querySelector('.loader').style.display = 'none';
+            }, 500);
+
+            // Form submission
+            document.getElementById('reservation-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Simuler l'envoi
+                showToast('Réservation envoyée...', 'info');
+
+                setTimeout(function () {
+                    showToast('Réservation confirmée! Vous recevrez un SMS de confirmation.', 'success');
+
+                    // Reset form
+                    document.getElementById('reservation-form').reset();
+                }, 2000);
+            });
+        });
+
+        function togglePreorder() {
+            const section = document.getElementById('preorder-section');
+            const checkbox = document.getElementById('preorder-check');
+            section.style.display = checkbox.checked ? 'block' : 'none';
+        }
+    </script>
+</body>
+
+</html>
+

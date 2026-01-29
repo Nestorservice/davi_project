@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Cuisine | ServerSmart Restaurant</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="css/bistro-icons.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/server-smart.css">
+    <link rel="shortcut icon" href="images/favicon.png">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Kitchen Dashboard -->
+    <div class="kitchen-dashboard">
+        <!-- Header -->
+        <div class="kitchen-header">
+            <div>
+                <a href="index.html" style="color: #fff; margin-right: 20px;"><i class="fa fa-arrow-left"></i></a>
+                <h1 style="display: inline-block;">
+                    <i class="fa fa-fire" style="color: #e25111;"></i> &nbsp; Cuisine - Commandes
+                </h1>
+            </div>
+            <div class="kitchen-stats">
+                <div class="kitchen-stat">
+                    <div class="stat-number stat-pending">0</div>
+                    <div class="stat-label">En attente</div>
+                </div>
+                <div class="kitchen-stat">
+                    <div class="stat-number stat-preparing" style="color: #17a2b8;">0</div>
+                    <div class="stat-label">En cours</div>
+                </div>
+                <div class="kitchen-stat">
+                    <div class="stat-number stat-ready" style="color: #28a745;">0</div>
+                    <div class="stat-label">Prêts</div>
+                </div>
+            </div>
+            <div>
+                <span id="current-time" style="font-size: 24px; font-family: 'BebasRegular';">--:--:--</span>
+                <button class="btn-common" style="margin-left: 20px;" onclick="simulateNewOrder()">
+                    <i class="fa fa-plus"></i> Simuler Commande
+                </button>
+            </div>
+        </div>
+
+        <!-- Kanban Columns -->
+        <div class="kitchen-columns">
+            <!-- Column: En attente -->
+            <div class="kitchen-column column-pending">
+                <h3><i class="fa fa-clock-o"></i> &nbsp; En Attente</h3>
+                <div class="orders-list">
+                    <!-- Orders will be loaded by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Column: En préparation -->
+            <div class="kitchen-column column-preparing">
+                <h3><i class="fa fa-fire"></i> &nbsp; En Préparation</h3>
+                <div class="orders-list">
+                    <!-- Orders will be loaded by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Column: Prêt -->
+            <div class="kitchen-column column-ready">
+                <h3><i class="fa fa-check-circle"></i> &nbsp; Prêt à Servir</h3>
+                <div class="orders-list">
+                    <!-- Orders will be loaded by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Order Alert -->
+    <div class="new-order-alert" id="new-order-alert">
+        <div class="alert-content">
+            <i class="fa fa-bell" style="font-size: 80px; color: #e25111; margin-bottom: 20px; display: block;"></i>
+            <h2>Nouvelle Commande!</h2>
+            <p style="font-size: 24px; color: #666;">Table <span id="alert-table">X</span></p>
+            <button class="btn-common" onclick="closeAlert()" style="margin-top: 20px; padding: 15px 50px;">
+                <i class="fa fa-check"></i> &nbsp; OK
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio for notifications -->
+    <audio id="notification-sound" preload="auto">
+        <source
+            src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2teleShIMIK07NOXRBofYIq45dyTVTMmUoS67dy1djgZOGqk5NOwhFMyJltvsJfRvMKWYjkiP2aIoaW2yryKYjIfNV+IprCtrZ+BXjshNVKJqbO4m4ZlQh84U4WfpreSflJHNjozdFiR0d/YpnQ7Hi1Ge5Orx8iTZT1AToOhx9y7oGQ6KD1mh7XO0LaTXT0vR2aKu9DTrYRLLzpQbJS708Wmeks1PGGF"
+            type="audio/wav">
+    </audio>
+
+    <script src="js/jquery-2.2.3.js" type="text/javascript"></script>
+    <script src="js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="js/i18n.js" type="text/javascript"></script>
+    <script src="js/server-smart.js" type="text/javascript"></script>
+    <script>
+        // Update clock
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleTimeString('fr-FR');
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            renderKitchenOrders();
+
+            // Check for new orders every 5 seconds
+            setInterval(function () {
+                // In real app, this would poll the server
+                renderKitchenOrders();
+            }, 5000);
+        });
+
+        // Show alert for new order
+        function showNewOrderAlert(tableId) {
+            document.getElementById('alert-table').textContent = tableId;
+            document.getElementById('new-order-alert').classList.add('show');
+
+            // Play sound
+            const audio = document.getElementById('notification-sound');
+            audio.play().catch(() => { });
+
+            // Auto-close after 5 seconds
+            setTimeout(closeAlert, 5000);
+        }
+
+        function closeAlert() {
+            document.getElementById('new-order-alert').classList.remove('show');
+        }
+
+        // Override simulateNewOrder to show alert
+        const originalSimulateNewOrder = simulateNewOrder;
+        simulateNewOrder = function () {
+            const newOrder = {
+                id: generateId(),
+                tableId: Math.floor(Math.random() * 20) + 1,
+                items: [
+                    { name: 'Poulet Braisé', qty: Math.floor(Math.random() * 3) + 1 },
+                    { name: 'Jus de Gingembre', qty: Math.floor(Math.random() * 2) + 1 }
+                ],
+                status: 'pending',
+                time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+                total: 5000 + Math.floor(Math.random() * 5000),
+                paid: Math.random() > 0.3
+            };
+
+            ServerSmart.mockData.orders.unshift(newOrder);
+            renderKitchenOrders();
+            showNewOrderAlert(newOrder.tableId);
+        };
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeAlert();
+            }
+            if (e.key === 'n' || e.key === 'N') {
+                simulateNewOrder();
+            }
+        });
+    </script>
+</body>
+
+</html>
+

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Serveur | ServerSmart Restaurant</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="css/bistro-icons.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/server-smart.css">
+    <link rel="shortcut icon" href="images/favicon.png">
+</head>
+
+<body style="background: #f6f6f6;">
+
+    <!--Loader-->
+    <div class="loader">
+        <div class="cssload-container">
+            <div class="cssload-circle"></div>
+            <div class="cssload-circle"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header style="background: #191919; padding: 15px 0; position: fixed; top: 0; left: 0; right: 0; z-index: 1000;">
+        <div class="container-fluid" style="padding: 0 30px;">
+            <div class="row">
+                <div class="col-xs-4">
+                    <a href="index.html" style="color: #fff; font-size: 24px;">
+                        <i class="fa fa-arrow-left"></i>
+                    </a>
+                </div>
+                <div class="col-xs-4 text-center">
+                    <span style="color: #e25111; font-family: 'BebasRegular'; font-size: 24px;">
+                        <i class="fa fa-user"></i> &nbsp; Dashboard Serveur
+                    </span>
+                </div>
+                <div class="col-xs-4 text-right">
+                    <span id="current-time"
+                        style="color: #fff; font-family: 'BebasRegular'; font-size: 20px;">--:--</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section style="padding-top: 90px; padding-bottom: 50px;">
+        <div class="container-fluid" style="padding: 0 30px;">
+            <div class="row">
+                <!-- Notifications Panel -->
+                <div class="col-md-6">
+                    <div
+                        style="background: #fff; border-radius: 20px; padding: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); margin-bottom: 30px;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                            <h3 style="font-family: 'BebasRegular'; font-size: 28px; margin: 0;">
+                                <i class="fa fa-bell" style="color: #e25111;"></i> &nbsp; Plats Prêts à Servir
+                            </h3>
+                            <span class="badge" style="background: #28a745; font-size: 18px; padding: 8px 15px;"
+                                id="ready-count">0</span>
+                        </div>
+
+                        <div class="notifications-list">
+                            <!-- Notifications will be loaded by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Assistance Requests -->
+                    <div
+                        style="background: #fff; border-radius: 20px; padding: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                        <h3 style="font-family: 'BebasRegular'; font-size: 28px; margin-bottom: 25px;">
+                            <i class="fa fa-hand-paper-o" style="color: #ffc107;"></i> &nbsp; Demandes d'Assistance
+                        </h3>
+
+                        <div class="assistance-list">
+                            <div
+                                style="background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%); color: #000; border-radius: 15px; padding: 20px; margin-bottom: 15px; display: flex; align-items: center; gap: 20px;">
+                                <div
+                                    style="width: 50px; height: 50px; background: rgba(255,255,255,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;">
+                                    <i class="fa fa-hand-paper-o"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <h4 style="font-family: 'BebasRegular'; font-size: 22px; margin-bottom: 5px;">Table
+                                        7</h4>
+                                    <p style="margin: 0; opacity: 0.8;">Demande d'assistance - il y a 2 min</p>
+                                </div>
+                                <button
+                                    style="background: #fff; color: #e0a800; border: none; padding: 10px 25px; border-radius: 25px; font-family: 'BebasRegular'; font-size: 16px; cursor: pointer;">
+                                    En route
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tables Overview -->
+                <div class="col-md-6">
+                    <div
+                        style="background: #fff; border-radius: 20px; padding: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                        <h3 style="font-family: 'BebasRegular'; font-size: 28px; margin-bottom: 25px;">
+                            <i class="fa fa-th-large" style="color: #e25111;"></i> &nbsp; Vue des Tables
+                        </h3>
+
+                        <!-- Legend -->
+                        <div
+                            style="display: flex; gap: 30px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span
+                                    style="width: 15px; height: 15px; background: #28a745; border-radius: 3px;"></span>
+                                <span style="font-size: 13px; color: #666;">Disponible</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span
+                                    style="width: 15px; height: 15px; background: #e25111; border-radius: 3px;"></span>
+                                <span style="font-size: 13px; color: #666;">Occupée</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span
+                                    style="width: 15px; height: 15px; background: #ffc107; border-radius: 3px;"></span>
+                                <span style="font-size: 13px; color: #666;">Plat prêt</span>
+                            </div>
+                        </div>
+
+                        <div class="tables-grid">
+                            <!-- Tables will be loaded by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions FAB -->
+    <div style="position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px;">
+        <button class="cart-btn"
+            style="width: 60px; height: 60px; border-radius: 50%; background: #28a745; border: none; color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.2);"
+            onclick="location.reload()">
+            <i class="fa fa-refresh"></i>
+        </button>
+    </div>
+
+    <!-- Audio for notifications -->
+    <audio id="notification-sound" preload="auto">
+        <source
+            src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2teleShIMIK07NOXRBofYIq45dyTVTMmUoS67dy1djgZOGqk5NOwhFMyJltvsJfRvMKWYjkiP2aIoaW2yryKYjIfNV+IprCtrZ+BXjshNVKJqbO4m4ZlQh84U4WfpreSflJHNjozdFiR0d/YpnQ7Hi1Ge5Orx8iTZT1AToOhx9y7oGQ6KD1mh7XO0LaTXT0vR2aKu9DTrYRLLzpQbJS708Wmeks1PGGF"
+            type="audio/wav">
+    </audio>
+
+    <script src="js/jquery-2.2.3.js" type="text/javascript"></script>
+    <script src="js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="js/i18n.js" type="text/javascript"></script>
+    <script src="js/server-smart.js" type="text/javascript"></script>
+    <script>
+        // Update clock
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            renderServerNotifications();
+            renderTablesGrid();
+            updateReadyCount();
+
+            // Masquer le loader
+            setTimeout(function () {
+                document.querySelector('.loader').style.display = 'none';
+            }, 500);
+
+            // Refresh every 5 seconds
+            setInterval(function () {
+                renderServerNotifications();
+                renderTablesGrid();
+                updateReadyCount();
+            }, 5000);
+        });
+
+        function updateReadyCount() {
+            const readyOrders = ServerSmart.mockData.orders.filter(o => o.status === 'ready');
+            document.getElementById('ready-count').textContent = readyOrders.length;
+        }
+
+        // Override markAsServed to update count
+        const originalMarkAsServed = markAsServed;
+        markAsServed = function (orderId) {
+            originalMarkAsServed(orderId);
+            updateReadyCount();
+            renderTablesGrid();
+        };
+
+        // Custom table grid with status
+        renderTablesGrid = function () {
+            const container = document.querySelector('.tables-grid');
+            if (!container) return;
+
+            let html = '';
+            for (let i = 1; i <= 20; i++) {
+                const order = ServerSmart.mockData.orders.find(o => o.tableId === i && o.status !== 'served' && o.status !== 'closed');
+                let statusClass = 'available';
+                let statusText = 'Disponible';
+                let statusColor = '#28a745';
+
+                if (order) {
+                    if (order.status === 'ready') {
+                        statusClass = 'ready';
+                        statusText = 'Plat prêt!';
+                        statusColor = '#ffc107';
+                    } else {
+                        statusClass = 'occupied';
+                        statusText = 'Occupée';
+                        statusColor = '#e25111';
+                    }
+                }
+
+                html += `
+                <div class="table-tile ${statusClass}" style="border-left-color: ${statusColor};" onclick="showTableDetails(${i})">
+                    <div class="table-num">${i}</div>
+                    <div class="table-status">${statusText}</div>
+                </div>
+            `;
+            }
+            container.innerHTML = html;
+        };
+
+        function showTableDetails(tableId) {
+            const order = ServerSmart.mockData.orders.find(o => o.tableId === tableId && o.status !== 'served' && o.status !== 'closed');
+
+            if (order) {
+                let items = order.items.map(i => `${i.qty}x ${i.name}`).join(', ');
+                let status = order.status === 'ready' ? 'PRÊT À SERVIR' : order.status === 'preparing' ? 'En préparation' : 'En attente';
+                alert(`Table ${tableId}\n\nCommande: ${order.id}\n${items}\n\nStatut: ${status}\nTotal: ${formatPrice(order.total)}\n${order.paid ? '✓ Payé' : '⚠ À payer'}`);
+            } else {
+                alert(`Table ${tableId}\n\nDisponible`);
+            }
+        }
+    </script>
+</body>
+
+</html>
+

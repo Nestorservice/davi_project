@@ -1,0 +1,1735 @@
+/* ============================================
+   Server Smart - Système de Gestion Restaurant
+   Styles personnalisés
+   ============================================ */
+
+/* Google Fonts - Poppins (Police Moderne) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Variables CSS */
+:root {
+    --ss-primary: #e25111;
+    --ss-secondary: #4e4e4e;
+    --ss-success: #28a745;
+    --ss-warning: #ffc107;
+    --ss-danger: #dc3545;
+    --ss-info: #17a2b8;
+    --ss-dark: #191919;
+    --ss-light: #f6f6f6;
+    --ss-font: 'Poppins', sans-serif;
+}
+
+/* Reset global des polices */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span,
+div,
+button,
+input,
+select,
+textarea {
+    font-family: var(--ss-font) !important;
+}
+
+/* Titres avec poids plus moderne */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700 !important;
+    letter-spacing: -0.5px;
+}
+
+/* ============================================
+   Module Client - Styles
+   ============================================ */
+
+/* Page Scan QR */
+.qr-welcome {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--ss-primary) 0%, #c94410 100%);
+}
+
+.table-number {
+    font-family: 'BebasRegular';
+    font-size: 120px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.table-badge {
+    background: #fff;
+    color: var(--ss-primary);
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-family: 'BebasRegular';
+    font-size: 24px;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+/* Menu Catégories */
+.category-tabs {
+    background: #fff;
+    padding: 20px 0;
+    position: sticky;
+    top: 70px;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.category-tabs .nav-pills>li>a {
+    border-radius: 30px;
+    padding: 12px 25px;
+    color: var(--ss-secondary);
+    font-family: 'BebasRegular';
+    font-size: 16px;
+    margin: 0 5px;
+    transition: all 0.3s ease;
+}
+
+.category-tabs .nav-pills>li>a:hover,
+.category-tabs .nav-pills>li.active>a {
+    background: var(--ss-primary);
+    color: #fff;
+}
+
+/* Cards Menu */
+.menu-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.menu-card .image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.menu-card .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.menu-card:hover .image img {
+    transform: scale(1.1);
+}
+
+.menu-card .badge-unavailable {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--ss-danger);
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.menu-card .content {
+    padding: 20px;
+}
+
+.menu-card h4 {
+    font-family: 'BebasRegular';
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.menu-card .description {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.menu-card .price {
+    font-family: 'BebasRegular';
+    font-size: 28px;
+    color: var(--ss-primary);
+}
+
+.menu-card .price small {
+    font-size: 16px;
+    color: #999;
+}
+
+.menu-card .add-to-cart {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--ss-primary);
+    color: #fff;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    float: right;
+    margin-top: -10px;
+}
+
+.menu-card .add-to-cart:hover {
+    background: var(--ss-dark);
+    transform: rotate(90deg);
+}
+
+/* Quantité Selector */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.quantity-selector button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--ss-primary);
+    background: #fff;
+    color: var(--ss-primary);
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quantity-selector button:hover {
+    background: var(--ss-primary);
+    color: #fff;
+}
+
+.quantity-selector .qty {
+    font-family: 'BebasRegular';
+    font-size: 24px;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* ============================================
+   Panier - Styles
+   ============================================ */
+
+.cart-floating {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.cart-floating .cart-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--ss-primary);
+    color: #fff;
+    border: none;
+    font-size: 28px;
+    box-shadow: 0 5px 20px rgba(226, 81, 17, 0.4);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cart-floating .cart-btn:hover {
+    transform: scale(1.1);
+}
+
+.cart-floating .cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--ss-dark);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 14px;
+    line-height: 28px;
+    text-align: center;
+    font-family: 'open_sansbold';
+}
+
+.cart-item {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.cart-item .item-info {
+    flex: 1;
+}
+
+.cart-item h5 {
+    font-family: 'BebasRegular';
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.cart-item .item-price {
+    color: var(--ss-primary);
+    font-family: 'BebasRegular';
+    font-size: 18px;
+}
+
+.cart-item .remove-item {
+    background: none;
+    border: none;
+    color: var(--ss-danger);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.cart-summary {
+    background: var(--ss-dark);
+    color: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 30px;
+}
+
+.cart-summary .summary-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cart-summary .total-line {
+    font-family: 'BebasRegular';
+    font-size: 28px;
+    border-bottom: none;
+    padding-top: 20px;
+}
+
+/* ============================================
+   Paiement - Styles
+   ============================================ */
+
+.payment-option {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.payment-option:hover {
+    border-color: var(--ss-primary);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.payment-option.selected {
+    border-color: var(--ss-primary);
+    background: rgba(226, 81, 17, 0.05);
+}
+
+.payment-option .payment-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--ss-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--ss-primary);
+}
+
+.payment-option h4 {
+    font-family: 'BebasRegular';
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.payment-option p {
+    color: #666;
+    margin: 0;
+    font-size: 14px;
+}
+
+.payment-form {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+/* Mobile Money Logos */
+.mobile-money-logos {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.mobile-money-logos img {
+    height: 30px;
+    opacity: 0.8;
+}
+
+/* ============================================
+   Suivi Commande - Styles
+   ============================================ */
+
+.order-status-card {
+    background: linear-gradient(135deg, var(--ss-primary) 0%, #c94410 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.order-status-card .order-number {
+    font-family: 'BebasRegular';
+    font-size: 18px;
+    opacity: 0.8;
+    margin-bottom: 10px;
+}
+
+.order-status-card .status-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.order-status-card h2 {
+    font-family: 'BebasRegular';
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.order-timeline {
+    position: relative;
+    padding: 30px 0;
+}
+
+.order-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #e0e0e0;
+    transform: translateX(-50%);
+}
+
+.timeline-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.timeline-step .step-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #999;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.timeline-step.completed .step-icon {
+    background: var(--ss-success);
+    color: #fff;
+}
+
+.timeline-step.active .step-icon {
+    background: var(--ss-primary);
+    color: #fff;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(226, 81, 17, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 20px rgba(226, 81, 17, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(226, 81, 17, 0);
+    }
+}
+
+.timeline-step .step-content {
+    width: 45%;
+}
+
+.timeline-step:nth-child(odd) .step-content {
+    text-align: right;
+    padding-right: 60px;
+}
+
+.timeline-step:nth-child(even) .step-content {
+    margin-left: 55%;
+    padding-left: 60px;
+}
+
+.timeline-step h4 {
+    font-family: 'BebasRegular';
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.timeline-step .step-time {
+    color: #999;
+    font-size: 14px;
+}
+
+/* ============================================
+   Module Cuisine - Dashboard
+   ============================================ */
+
+.kitchen-dashboard {
+    background: var(--ss-dark);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.kitchen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+.kitchen-header h1 {
+    font-family: 'BebasRegular';
+    font-size: 42px;
+}
+
+.kitchen-stats {
+    display: flex;
+    gap: 30px;
+}
+
+.kitchen-stat {
+    text-align: center;
+}
+
+.kitchen-stat .stat-number {
+    font-family: 'BebasRegular';
+    font-size: 48px;
+    color: var(--ss-primary);
+}
+
+.kitchen-stat .stat-label {
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Colonnes Kanban */
+.kitchen-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    height: calc(100vh - 150px);
+}
+
+.kitchen-column {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.kitchen-column h3 {
+    font-family: 'BebasRegular';
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid;
+}
+
+.column-pending h3 {
+    border-color: var(--ss-warning);
+}
+
+.column-preparing h3 {
+    border-color: var(--ss-info);
+}
+
+.column-ready h3 {
+    border-color: var(--ss-success);
+}
+
+/* Order Cards */
+.order-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.order-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.order-card .table-num {
+    font-family: 'BebasRegular';
+    font-size: 24px;
+    color: var(--ss-primary);
+}
+
+.order-card .order-time {
+    font-size: 14px;
+    color: #999;
+}
+
+.order-card .order-items {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.order-card .order-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+}
+
+.order-card .order-item .qty {
+    background: var(--ss-light);
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.order-card .status-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'BebasRegular';
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+.order-card .btn-start {
+    background: var(--ss-info);
+    color: #fff;
+}
+
+.order-card .btn-ready {
+    background: var(--ss-success);
+    color: #fff;
+}
+
+.order-card .btn-start:hover,
+.order-card .btn-ready:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+/* Alert Nouvelle Commande */
+.new-order-alert {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.new-order-alert.show {
+    display: flex;
+}
+
+.new-order-alert .alert-content {
+    background: #fff;
+    padding: 60px;
+    border-radius: 20px;
+    text-align: center;
+    animation: scaleIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.new-order-alert h2 {
+    font-family: 'BebasRegular';
+    font-size: 48px;
+    color: var(--ss-primary);
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   Module Serveur - Dashboard
+   ============================================ */
+
+.server-notification {
+    background: linear-gradient(135deg, var(--ss-success) 0%, #1e7e34 100%);
+    color: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.server-notification .notif-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.server-notification h4 {
+    font-family: 'BebasRegular';
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.server-notification .btn-served {
+    margin-left: auto;
+    background: #fff;
+    color: var(--ss-success);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-family: 'BebasRegular';
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Tables Overview */
+.tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.table-tile {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.table-tile:hover {
+    transform: translateY(-5px);
+}
+
+.table-tile.occupied {
+    border-left: 5px solid var(--ss-primary);
+}
+
+.table-tile.available {
+    border-left: 5px solid var(--ss-success);
+}
+
+.table-tile .table-num {
+    font-family: 'BebasRegular';
+    font-size: 36px;
+}
+
+.table-tile .table-status {
+    font-size: 12px;
+    color: #999;
+    margin-top: 5px;
+}
+
+/* ============================================
+   Module Caissier - Dashboard
+   ============================================ */
+
+.cashier-search {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.cashier-search .form-control {
+    height: 60px;
+    font-size: 24px;
+    font-family: 'BebasRegular';
+    border-radius: 30px;
+    padding: 0 30px;
+    border: 2px solid #e0e0e0;
+}
+
+.cashier-search .form-control:focus {
+    border-color: var(--ss-primary);
+    box-shadow: none;
+}
+
+.pending-payment {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.pending-payment .table-badge {
+    background: var(--ss-primary);
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 15px;
+    margin: 0;
+}
+
+.pending-payment .payment-info {
+    flex: 1;
+}
+
+.pending-payment .payment-info h4 {
+    font-family: 'BebasRegular';
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.pending-payment .amount {
+    font-family: 'BebasRegular';
+    font-size: 32px;
+    color: var(--ss-primary);
+}
+
+.pending-payment .btn-validate {
+    background: var(--ss-success);
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-family: 'BebasRegular';
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pending-payment .btn-validate:hover {
+    background: #1e7e34;
+}
+
+/* ============================================
+   Module Admin - Dashboard
+   ============================================ */
+
+.admin-sidebar {
+    background: var(--ss-dark);
+    min-height: 100vh;
+    padding: 30px 0;
+    position: fixed;
+    width: 280px;
+    left: 0;
+    top: 0;
+}
+
+.admin-sidebar .logo {
+    padding: 0 30px;
+    margin-bottom: 40px;
+}
+
+.admin-sidebar .nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-sidebar .nav-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    color: #aaa;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.admin-sidebar .nav-menu li a:hover,
+.admin-sidebar .nav-menu li.active a {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border-left-color: var(--ss-primary);
+}
+
+.admin-sidebar .nav-menu li a i {
+    margin-right: 15px;
+    font-size: 20px;
+    width: 25px;
+}
+
+.admin-content {
+    margin-left: 280px;
+    padding: 30px;
+    background: var(--ss-light);
+    min-height: 100vh;
+}
+
+/* Stats Cards */
+.stat-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--ss-primary);
+    opacity: 0.1;
+}
+
+.stat-card .stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.stat-card .stat-icon.primary {
+    background: rgba(226, 81, 17, 0.1);
+    color: var(--ss-primary);
+}
+
+.stat-card .stat-icon.success {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--ss-success);
+}
+
+.stat-card .stat-icon.warning {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--ss-warning);
+}
+
+.stat-card .stat-icon.info {
+    background: rgba(23, 162, 184, 0.1);
+    color: var(--ss-info);
+}
+
+.stat-card .stat-number {
+    font-family: 'BebasRegular';
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.stat-card .stat-label {
+    color: #999;
+    font-size: 14px;
+}
+
+.stat-card .stat-change {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.stat-card .stat-change.positive {
+    color: var(--ss-success);
+}
+
+.stat-card .stat-change.negative {
+    color: var(--ss-danger);
+}
+
+/* Data Tables */
+.admin-table {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.admin-table .table-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-table .table-header h3 {
+    font-family: 'BebasRegular';
+    font-size: 24px;
+    margin: 0;
+}
+
+.admin-table table {
+    width: 100%;
+    margin: 0;
+}
+
+.admin-table th {
+    background: var(--ss-light);
+    padding: 15px 20px;
+    font-family: 'BebasRegular';
+    font-size: 16px;
+    color: #666;
+    border: none;
+}
+
+.admin-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table .product-cell {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.admin-table .product-cell img {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* Status Badges */
+.badge-status {
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.badge-available {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--ss-success);
+}
+
+.badge-low-stock {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--ss-warning);
+}
+
+.badge-out-of-stock {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--ss-danger);
+}
+
+/* Action Buttons */
+.btn-action {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-action.edit {
+    background: rgba(23, 162, 184, 0.1);
+    color: var(--ss-info);
+}
+
+.btn-action.delete {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--ss-danger);
+}
+
+.btn-action:hover {
+    opacity: 0.8;
+}
+
+/* Charts Placeholder */
+.chart-container {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.chart-container h3 {
+    font-family: 'BebasRegular';
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.chart-placeholder {
+    height: 300px;
+    background: linear-gradient(135deg, var(--ss-light) 0%, #e8e8e8 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+}
+
+/* QR Code Cards */
+.qr-code-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.qr-code-card .qr-image {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    color: #ccc;
+}
+
+.qr-code-card h4 {
+    font-family: 'BebasRegular';
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.qr-code-card .btn-print {
+    background: var(--ss-primary);
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.qr-code-card .btn-print:hover {
+    background: var(--ss-dark);
+}
+
+/* ============================================
+   Language Switcher
+   ============================================ */
+
+.lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 5px;
+}
+
+.lang-switcher button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.lang-switcher button.active {
+    background: var(--ss-primary);
+    color: #fff;
+}
+
+.lang-switcher button:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.lang-btn-simple {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.lang-btn-simple:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.current-lang-flag {
+    font-size: 18px;
+}
+
+/* ============================================
+   Cashier Dashboard - Enhanced
+   ============================================ */
+
+.cashier-search {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.cashier-search input {
+    height: 60px;
+    border-radius: 12px;
+    border: 2px solid #eee;
+    font-size: 16px;
+    padding: 0 20px;
+    transition: all 0.3s ease;
+}
+
+.cashier-search input:focus {
+    border-color: var(--ss-primary);
+    box-shadow: 0 0 0 3px rgba(226, 81, 17, 0.1);
+}
+
+.pending-payment {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    transition: all 0.3s ease;
+}
+
+.pending-payment:hover {
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.pending-payment .table-badge {
+    background: var(--ss-primary);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.pending-payment .payment-info {
+    flex: 1;
+    min-width: 150px;
+}
+
+.pending-payment .payment-info h4 {
+    font-weight: 600;
+    font-size: 16px;
+    margin: 0 0 5px;
+    color: #333;
+}
+
+.pending-payment .payment-info p {
+    color: #666;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.pending-payment .amount {
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--ss-primary);
+    white-space: nowrap;
+}
+
+.pending-payment .btn-validate {
+    background: var(--ss-success);
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.pending-payment .btn-validate:hover {
+    background: #1e7e34;
+    transform: scale(1.02);
+}
+
+/* Modal Customization */
+.modal-sigr .modal-content,
+.modal-ServerSmart .modal-content {
+    border-radius: 20px;
+    border: none;
+}
+
+.modal-sigr .modal-header,
+.modal-ServerSmart .modal-header {
+    border-bottom: none;
+    padding: 30px 30px 0;
+}
+
+.modal-sigr .modal-title,
+.modal-ServerSmart .modal-title {
+    font-weight: 700;
+    font-size: 24px;
+}
+
+.modal-sigr .modal-body,
+.modal-ServerSmart .modal-body {
+    padding: 30px;
+}
+
+.modal-sigr .modal-footer,
+.modal-ServerSmart .modal-footer {
+    border-top: none;
+    padding: 0 30px 30px;
+}
+
+/* Alerts */
+.stock-alert {
+    background: linear-gradient(135deg, var(--ss-danger) 0%, #c82333 100%);
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stock-alert i {
+    font-size: 24px;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 991px) {
+    .admin-sidebar {
+        width: 80px;
+        padding: 20px 0;
+    }
+
+    .admin-sidebar .logo {
+        padding: 0 15px;
+    }
+
+    .admin-sidebar .nav-menu li a span {
+        display: none;
+    }
+
+    .admin-sidebar .nav-menu li a {
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .admin-sidebar .nav-menu li a i {
+        margin: 0;
+    }
+
+    .admin-content {
+        margin-left: 80px;
+    }
+
+    .kitchen-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .table-number {
+        font-size: 80px;
+    }
+
+    /* Horizontal scroll for category tabs */
+    .category-tabs .nav-pills {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .category-tabs .nav-pills>li {
+        display: inline-block;
+        flex-shrink: 0;
+        margin-bottom: 0;
+    }
+
+    .category-tabs .nav-pills>li>a {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    /* Cart floating button */
+    .cart-floating {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .cart-floating .cart-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+
+    /* Cart items mobile layout */
+    .cart-item {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .cart-item img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .cart-item .item-info {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .quantity-selector button {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .quantity-selector .qty {
+        font-size: 18px;
+        min-width: 30px;
+    }
+
+    /* Menu cards mobile */
+    .menu-card .image {
+        height: 150px;
+    }
+
+    .menu-card h4 {
+        font-size: 18px;
+    }
+
+    .menu-card .price {
+        font-size: 22px;
+    }
+
+    .menu-card .add-to-cart {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    /* Order timeline mobile */
+    .order-timeline::before {
+        left: 30px;
+    }
+
+    .timeline-step .step-icon {
+        left: 30px;
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .timeline-step .step-content,
+    .timeline-step:nth-child(odd) .step-content,
+    .timeline-step:nth-child(even) .step-content {
+        width: auto;
+        margin-left: 80px;
+        padding: 0;
+        text-align: left;
+    }
+
+    /* Order status card mobile */
+    .order-status-card {
+        padding: 25px 20px;
+    }
+
+    .order-status-card .status-icon {
+        font-size: 60px;
+    }
+
+    .order-status-card h2 {
+        font-size: 28px;
+    }
+
+    /* Action buttons mobile */
+    .btn-common,
+    .btn-common-white {
+        padding: 12px 25px !important;
+        font-size: 14px !important;
+    }
+
+    /* Admin sidebar mobile */
+    .admin-sidebar {
+        display: none;
+    }
+
+    .admin-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    /* Tables grid mobile */
+    .tables-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .table-tile {
+        padding: 15px 10px;
+    }
+
+    .table-tile .table-num {
+        font-size: 28px;
+    }
+
+    /* Server notification mobile */
+    .server-notification {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .server-notification .btn-served {
+        margin-left: 0;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    /* Pending payment mobile */
+    .pending-payment {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .pending-payment .table-badge {
+        text-align: center;
+    }
+
+    .pending-payment .payment-info {
+        text-align: center;
+    }
+
+    .pending-payment .amount {
+        text-align: center;
+        font-size: 28px;
+        margin: 5px 0;
+    }
+
+    .pending-payment .btn-validate {
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    /* Cashier search mobile */
+    .cashier-search .row>div {
+        margin-bottom: 10px;
+    }
+
+    .cashier-search input {
+        height: 50px;
+    }
+
+    /* Stats cards mobile */
+    .stats-card-mobile {
+        margin-bottom: 20px;
+    }
+
+    /* Language switcher mobile */
+    .lang-switcher button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .lang-btn-simple {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    /* Header buttons mobile */
+    header .col-xs-4 a,
+    header .col-xs-4 button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Header title mobile */
+    header .col-xs-4.text-center span {
+        font-size: 14px !important;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+    .menu-card .content {
+        padding: 15px;
+    }
+
+    .menu-card h4 {
+        font-size: 16px;
+    }
+
+    .menu-card .price {
+        font-size: 20px;
+    }
+
+    .cart-item {
+        padding: 15px;
+    }
+
+    .cart-summary {
+        padding: 20px;
+    }
+
+    .order-status-card .order-number {
+        font-size: 14px;
+    }
+
+    .order-status-card h2 {
+        font-size: 24px;
+    }
+
+    /* Cashier extra small */
+    .pending-payment .table-badge {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+    .pending-payment .payment-info h4 {
+        font-size: 14px;
+    }
+
+    .pending-payment .amount {
+        font-size: 24px;
+    }
+
+    /* Stats on cashier */
+    .cashier-stats-box {
+        padding: 20px !important;
+    }
+
+    .cashier-stats-box .stat-value {
+        font-size: 32px !important;
+    }
+}

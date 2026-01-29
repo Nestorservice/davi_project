@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion Tables | ServerSmart Administration</title>
+    <link rel="stylesheet" type="text/css" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/bistro-icons.css">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <link rel="stylesheet" type="text/css" href="../css/server-smart.css">
+    <link rel="shortcut icon" href="../images/favicon.png">
+</head>
+
+<body style="background: #f6f6f6;">
+
+    <!-- Admin Sidebar -->
+    <div class="admin-sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Bistro" style="max-width: 120px;">
+            </a>
+        </div>
+
+        <ul class="nav-menu">
+            <li>
+                <a href="index.html">
+                    <i class="fa fa-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="menu.html">
+                    <i class="fa fa-cutlery"></i>
+                    <span>Gestion Menu</span>
+                </a>
+            </li>
+            <li>
+                <a href="stocks.html">
+                    <i class="fa fa-cubes"></i>
+                    <span>Stocks</span>
+                </a>
+            </li>
+            <li>
+                <a href="statistiques.html">
+                    <i class="fa fa-bar-chart"></i>
+                    <span>Statistiques</span>
+                </a>
+            </li>
+            <li>
+                <a href="qrcodes.html">
+                    <i class="fa fa-qrcode"></i>
+                    <span>QR Codes</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="tables.html">
+                    <i class="fa fa-th-large"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            <li>
+                <a href="utilisateurs.html">
+                    <i class="fa fa-users"></i>
+                    <span>Utilisateurs</span>
+                </a>
+            </li>
+            <li style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                <a href="../index.html">
+                    <i class="fa fa-arrow-left"></i>
+                    <span>Retour Site</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Admin Content -->
+    <div class="admin-content">
+        <!-- Header -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <div>
+                <h1 style="font-family: 'BebasRegular'; font-size: 36px; margin: 0;">
+                    <i class="fa fa-th-large" style="color: #e25111;"></i> &nbsp; Gestion des Tables
+                </h1>
+                <p style="color: #666; margin: 5px 0 0;">Gérez la disposition et le statut de vos tables</p>
+            </div>
+            <div>
+                <button class="btn-common btn-black" onclick="refreshTables()" style="margin-right: 10px;">
+                    <i class="fa fa-refresh"></i> &nbsp; Actualiser
+                </button>
+                <button class="btn-common" onclick="showTableModal()">
+                    <i class="fa fa-plus"></i> &nbsp; Ajouter Table
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row" style="margin-bottom: 30px;">
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="fa fa-th-large"></i>
+                    </div>
+                    <div class="stat-number" id="total-tables">20</div>
+                    <div class="stat-label">Tables Totales</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="fa fa-check-circle"></i>
+                    </div>
+                    <div class="stat-number" id="available-tables">12</div>
+                    <div class="stat-label">Disponibles</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="fa fa-users"></i>
+                    </div>
+                    <div class="stat-number" id="occupied-tables">6</div>
+                    <div class="stat-label">Occupées</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-icon info">
+                        <i class="fa fa-calendar-check-o"></i>
+                    </div>
+                    <div class="stat-number" id="reserved-tables">2</div>
+                    <div class="stat-label">Réservées</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div
+            style="background: #fff; border-radius: 15px; padding: 20px; margin-bottom: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+            <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="width: 30px; height: 30px; background: #28a745; border-radius: 8px;"></span>
+                    <span>Disponible</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="width: 30px; height: 30px; background: #e25111; border-radius: 8px;"></span>
+                    <span>Occupée</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="width: 30px; height: 30px; background: #ffc107; border-radius: 8px;"></span>
+                    <span>Plat Prêt</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="width: 30px; height: 30px; background: #17a2b8; border-radius: 8px;"></span>
+                    <span>Réservée</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="width: 30px; height: 30px; background: #6c757d; border-radius: 8px;"></span>
+                    <span>Inactive</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floor Plan View -->
+        <div style="background: #fff; border-radius: 15px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h3 style="font-family: 'BebasRegular'; font-size: 24px; margin: 0;">
+                    <i class="fa fa-map" style="color: #e25111;"></i> &nbsp; Plan de Salle
+                </h3>
+                <div>
+                    <button class="btn btn-default" onclick="setView('grid')"
+                        style="border-radius: 20px 0 0 20px; border-right: none;">
+                        <i class="fa fa-th"></i> Grille
+                    </button>
+                    <button class="btn btn-default" onclick="setView('list')" style="border-radius: 0 20px 20px 0;">
+                        <i class="fa fa-list"></i> Liste
+                    </button>
+                </div>
+            </div>
+
+            <div id="tables-view">
+                <!-- Tables grid will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Modal -->
+    <div class="modal fade modal-ServerSmart" id="tableModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title" id="table-modal-title">Détails de la Table</h4>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="table-id">
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label style="font-family: 'BebasRegular'; font-size: 18px;">Numéro de Table</label>
+                                <input type="number" class="form-control" id="table-number" required
+                                    style="height: 50px; border-radius: 10px;">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label style="font-family: 'BebasRegular'; font-size: 18px;">Capacité</label>
+                                <select class="form-control" id="table-capacity"
+                                    style="height: 50px; border-radius: 10px;">
+                                    <option value="2">2 personnes</option>
+                                    <option value="4" selected>4 personnes</option>
+                                    <option value="6">6 personnes</option>
+                                    <option value="8">8 personnes</option>
+                                    <option value="10">10+ personnes</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label style="font-family: 'BebasRegular'; font-size: 18px;">Zone</label>
+                                <select class="form-control" id="table-zone" style="height: 50px; border-radius: 10px;">
+                                    <option value="salle">Salle Principale</option>
+                                    <option value="terrasse">Terrasse</option>
+                                    <option value="vip">Espace VIP</option>
+                                    <option value="bar">Coin Bar</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label style="font-family: 'BebasRegular'; font-size: 18px;">Statut</label>
+                                <select class="form-control" id="table-status"
+                                    style="height: 50px; border-radius: 10px;">
+                                    <option value="available">Disponible</option>
+                                    <option value="occupied">Occupée</option>
+                                    <option value="reserved">Réservée</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-family: 'BebasRegular'; font-size: 18px;">Notes</label>
+                        <textarea class="form-control" id="table-notes" rows="2" placeholder="Ex: Près de la fenêtre..."
+                            style="border-radius: 10px;"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn-common" onclick="saveTable()">
+                        <i class="fa fa-check"></i> &nbsp; Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Details Modal -->
+    <div class="modal fade modal-ServerSmart" id="tableDetailsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Table <span id="details-table-num"></span></h4>
+                </div>
+                <div class="modal-body" id="details-content">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-warning" onclick="freeTable()" id="btn-free-table"
+                        style="border-radius: 25px; display: none;">
+                        <i class="fa fa-unlock"></i> Libérer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/jquery-2.2.3.js" type="text/javascript"></script>
+    <script src="../js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="../js/server-smart.js" type="text/javascript"></script>
+    <script>
+        // Sample tables data
+        let tablesData = [];
+
+        document.addEventListener('DOMContentLoaded', function () {
+            initTables();
+            renderTablesGrid();
+        });
+
+        function initTables() {
+            tablesData = [];
+            for (let i = 1; i <= 20; i++) {
+                const order = ServerSmart.mockData.orders.find(o => o.tableId === i && o.status !== 'served' && o.status !== 'closed');
+                let status = 'available';
+                if (order) {
+                    status = order.status === 'ready' ? 'ready' : 'occupied';
+                } else if (i === 15 || i === 18) {
+                    status = 'reserved';
+                } else if (i === 20) {
+                    status = 'inactive';
+                }
+
+                tablesData.push({
+                    id: i,
+                    number: i,
+                    capacity: i <= 5 ? 2 : i <= 15 ? 4 : 6,
+                    zone: i <= 10 ? 'salle' : i <= 16 ? 'terrasse' : 'vip',
+                    status: status,
+                    order: order || null
+                });
+            }
+
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('total-tables').textContent = tablesData.length;
+            document.getElementById('available-tables').textContent = tablesData.filter(t => t.status === 'available').length;
+            document.getElementById('occupied-tables').textContent = tablesData.filter(t => t.status === 'occupied' || t.status === 'ready').length;
+            document.getElementById('reserved-tables').textContent = tablesData.filter(t => t.status === 'reserved').length;
+        }
+
+        function renderTablesGrid() {
+            const container = document.getElementById('tables-view');
+
+            // Group by zone
+            const zones = {
+                'salle': 'Salle Principale',
+                'terrasse': 'Terrasse',
+                'vip': 'Espace VIP'
+            };
+
+            let html = '';
+
+            for (const [zone, zoneName] of Object.entries(zones)) {
+                const zoneTables = tablesData.filter(t => t.zone === zone);
+                if (zoneTables.length === 0) continue;
+
+                html += `
+                <div style="margin-bottom: 30px;">
+                    <h4 style="font-family: 'BebasRegular'; font-size: 20px; color: #666; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #eee;">
+                        <i class="fa fa-map-marker" style="color: #e25111;"></i> &nbsp; ${zoneName}
+                    </h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+            `;
+
+                zoneTables.forEach(table => {
+                    let bgColor = '#28a745';
+                    let icon = 'fa-check';
+                    let statusText = 'Disponible';
+
+                    switch (table.status) {
+                        case 'occupied':
+                            bgColor = '#e25111';
+                            icon = 'fa-users';
+                            statusText = 'Occupée';
+                            break;
+                        case 'ready':
+                            bgColor = '#ffc107';
+                            icon = 'fa-bell';
+                            statusText = 'Plat prêt';
+                            break;
+                        case 'reserved':
+                            bgColor = '#17a2b8';
+                            icon = 'fa-calendar';
+                            statusText = 'Réservée';
+                            break;
+                        case 'inactive':
+                            bgColor = '#6c757d';
+                            icon = 'fa-ban';
+                            statusText = 'Inactive';
+                            break;
+                    }
+
+                    html += `
+                    <div class="table-admin-tile" onclick="showTableDetails(${table.id})" style="background: ${bgColor}; color: #fff; width: 120px; padding: 15px; border-radius: 15px; text-align: center; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                        <i class="fa ${icon}" style="font-size: 28px; margin-bottom: 8px;"></i>
+                        <div style="font-family: 'BebasRegular'; font-size: 28px;">T${table.number}</div>
+                        <div style="font-size: 12px; opacity: 0.9;">${statusText}</div>
+                        <div style="font-size: 11px; margin-top: 5px;"><i class="fa fa-user"></i> ${table.capacity}</div>
+                    </div>
+                `;
+                });
+
+                html += `
+                    </div>
+                </div>
+            `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function showTableDetails(tableId) {
+            const table = tablesData.find(t => t.id === tableId);
+            if (!table) return;
+
+            document.getElementById('details-table-num').textContent = table.number;
+
+            let content = `
+            <div style="text-align: center; margin-bottom: 25px;">
+                <div style="width: 100px; height: 100px; background: ${getStatusColor(table.status)}; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                    <span style="font-family: 'BebasRegular'; font-size: 36px; color: #fff;">T${table.number}</span>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-xs-6" style="margin-bottom: 15px;">
+                    <strong>Capacité:</strong><br>${table.capacity} personnes
+                </div>
+                <div class="col-xs-6" style="margin-bottom: 15px;">
+                    <strong>Zone:</strong><br>${table.zone}
+                </div>
+                <div class="col-xs-6" style="margin-bottom: 15px;">
+                    <strong>Statut:</strong><br>${getStatusName(table.status)}
+                </div>
+                <div class="col-xs-6" style="margin-bottom: 15px;">
+                    <strong>QR Code:</strong><br><a href="qrcodes.html" style="color: #e25111;">Générer</a>
+                </div>
+            </div>
+        `;
+
+            if (table.order) {
+                content += `
+                <hr style="margin: 20px 0;">
+                <h5 style="font-family: 'BebasRegular'; font-size: 18px;">Commande en Cours</h5>
+                <div style="background: #f6f6f6; border-radius: 10px; padding: 15px;">
+                    <div><strong>${table.order.id}</strong></div>
+                    <div style="color: #666; font-size: 13px; margin: 5px 0;">${table.order.items.map(i => i.qty + 'x ' + i.name).join(', ')}</div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                        <span style="color: #e25111; font-family: 'BebasRegular';">${formatPrice(table.order.total)}</span>
+                        <span class="badge-status ${table.order.paid ? 'badge-available' : 'badge-low-stock'}">${table.order.paid ? 'PAYÉ' : 'À PAYER'}</span>
+                    </div>
+                </div>
+            `;
+                document.getElementById('btn-free-table').style.display = 'inline-block';
+            } else {
+                document.getElementById('btn-free-table').style.display = 'none';
+            }
+
+            document.getElementById('details-content').innerHTML = content;
+            document.getElementById('btn-free-table').onclick = function () { freeTable(tableId); };
+
+            $('#tableDetailsModal').modal('show');
+        }
+
+        function getStatusColor(status) {
+            switch (status) {
+                case 'available': return '#28a745';
+                case 'occupied': return '#e25111';
+                case 'ready': return '#ffc107';
+                case 'reserved': return '#17a2b8';
+                case 'inactive': return '#6c757d';
+                default: return '#28a745';
+            }
+        }
+
+        function getStatusName(status) {
+            switch (status) {
+                case 'available': return 'Disponible';
+                case 'occupied': return 'Occupée';
+                case 'ready': return 'Plat prêt';
+                case 'reserved': return 'Réservée';
+                case 'inactive': return 'Inactive';
+                default: return status;
+            }
+        }
+
+        function freeTable(tableId) {
+            const table = tablesData.find(t => t.id === tableId);
+            if (table) {
+                table.status = 'available';
+                table.order = null;
+
+                // Remove order from mock data if exists
+                const orderIndex = ServerSmart.mockData.orders.findIndex(o => o.tableId === tableId);
+                if (orderIndex !== -1) {
+                    ServerSmart.mockData.orders.splice(orderIndex, 1);
+                }
+
+                showToast(`Table ${table.number} libérée!`, 'success');
+                $('#tableDetailsModal').modal('hide');
+                renderTablesGrid();
+                updateStats();
+            }
+        }
+
+        function showTableModal(tableId = null) {
+            if (tableId) {
+                const table = tablesData.find(t => t.id === tableId);
+                if (table) {
+                    document.getElementById('table-modal-title').textContent = 'Modifier Table ' + table.number;
+                    document.getElementById('table-id').value = table.id;
+                    document.getElementById('table-number').value = table.number;
+                    document.getElementById('table-capacity').value = table.capacity;
+                    document.getElementById('table-zone').value = table.zone;
+                    document.getElementById('table-status').value = table.status;
+                }
+            } else {
+                document.getElementById('table-modal-title').textContent = 'Ajouter une Table';
+                document.getElementById('table-id').value = '';
+                document.getElementById('table-number').value = tablesData.length + 1;
+                document.getElementById('table-capacity').value = '4';
+                document.getElementById('table-zone').value = 'salle';
+                document.getElementById('table-status').value = 'available';
+            }
+
+            $('#tableModal').modal('show');
+        }
+
+        function saveTable() {
+            const id = document.getElementById('table-id').value;
+            const tableData = {
+                id: id ? parseInt(id) : tablesData.length + 1,
+                number: parseInt(document.getElementById('table-number').value),
+                capacity: parseInt(document.getElementById('table-capacity').value),
+                zone: document.getElementById('table-zone').value,
+                status: document.getElementById('table-status').value,
+                order: null
+            };
+
+            if (id) {
+                const index = tablesData.findIndex(t => t.id === parseInt(id));
+                if (index !== -1) {
+                    tablesData[index] = { ...tablesData[index], ...tableData };
+                }
+                showToast('Table modifiée!', 'success');
+            } else {
+                tablesData.push(tableData);
+                showToast('Table ajoutée!', 'success');
+            }
+
+            $('#tableModal').modal('hide');
+            renderTablesGrid();
+            updateStats();
+        }
+
+        function refreshTables() {
+            initTables();
+            renderTablesGrid();
+            showToast('Tables actualisées!', 'info');
+        }
+
+        function setView(view) {
+            if (view === 'list') {
+                showToast('Vue liste - En développement', 'info');
+            } else {
+                renderTablesGrid();
+            }
+        }
+    </script>
+</body>
+
+</html>
+

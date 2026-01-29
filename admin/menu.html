@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion Menu | ServerSmart Administration</title>
+    <link rel="stylesheet" type="text/css" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/bistro-icons.css">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <link rel="stylesheet" type="text/css" href="../css/server-smart.css">
+    <link rel="shortcut icon" href="../images/favicon.png">
+</head>
+
+<body style="background: #f6f6f6;">
+
+    <!-- Admin Sidebar -->
+    <div class="admin-sidebar">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Bistro" style="max-width: 120px;">
+            </a>
+        </div>
+
+        <ul class="nav-menu">
+            <li>
+                <a href="index.html">
+                    <i class="fa fa-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="menu.html">
+                    <i class="fa fa-cutlery"></i>
+                    <span>Gestion Menu</span>
+                </a>
+            </li>
+            <li>
+                <a href="stocks.html">
+                    <i class="fa fa-cubes"></i>
+                    <span>Stocks</span>
+                </a>
+            </li>
+            <li>
+                <a href="statistiques.html">
+                    <i class="fa fa-bar-chart"></i>
+                    <span>Statistiques</span>
+                </a>
+            </li>
+            <li>
+                <a href="qrcodes.html">
+                    <i class="fa fa-qrcode"></i>
+                    <span>QR Codes</span>
+                </a>
+            </li>
+            <li>
+                <a href="tables.html">
+                    <i class="fa fa-th-large"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            <li>
+                <a href="utilisateurs.html">
+                    <i class="fa fa-users"></i>
+                    <span>Utilisateurs</span>
+                </a>
+            </li>
+            <li style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                <a href="../index.html">
+                    <i class="fa fa-arrow-left"></i>
+                    <span>Retour Site</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Admin Content -->
+    <div class="admin-content">
+        <!-- Header -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <div>
+                <h1 style="font-family: 'BebasRegular'; font-size: 36px; margin: 0;">
+                    <i class="fa fa-cutlery" style="color: #e25111;"></i> &nbsp; Gestion du Menu
+                </h1>
+                <p style="color: #666; margin: 5px 0 0;">Gérez vos plats, boissons et desserts</p>
+            </div>
+            <button class="btn-common" onclick="showProductModal()" style="padding: 15px 30px;">
+                <i class="fa fa-plus"></i> &nbsp; Ajouter un Produit
+            </button>
+        </div>
+
+        <!-- Filters -->
+        <div
+            style="background: #fff; border-radius: 15px; padding: 20px; margin-bottom: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <input type="text" class="form-control" id="search-product"
+                            placeholder="Rechercher un produit..." oninput="filterProducts()"
+                            style="height: 50px; border-radius: 10px;">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" id="filter-category" onchange="filterProducts()"
+                        style="height: 50px; border-radius: 10px;">
+                        <option value="">Toutes les catégories</option>
+                        <option value="entrees">Entrées</option>
+                        <option value="plats">Plats Principaux</option>
+                        <option value="boissons">Boissons</option>
+                        <option value="desserts">Desserts</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" id="filter-status" onchange="filterProducts()"
+                        style="height: 50px; border-radius: 10px;">
+                        <option value="">Tous les statuts</option>
+                        <option value="available">Disponible</option>
+                        <option value="low">Stock bas</option>
+                        <option value="out">Rupture</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-default" style="width: 100%; height: 50px; border-radius: 10px;"
+                        onclick="resetFilters()">
+                        <i class="fa fa-refresh"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Table -->
+        <div class="admin-table products-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Catégorie</th>
+                        <th>Prix</th>
+                        <th>Stock</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Products will be loaded by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal fade modal-ServerSmart" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title" id="modal-title">Ajouter un Produit</h4>
+                </div>
+                <div class="modal-body">
+                    <form id="product-form">
+                        <input type="hidden" id="product-id">
+
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label style="font-family: 'BebasRegular'; font-size: 18px;">Nom du Produit</label>
+                                    <input type="text" class="form-control" id="product-name" required
+                                        style="height: 50px; border-radius: 10px;">
+                                </div>
+
+                                <div class="form-group">
+                                    <label style="font-family: 'BebasRegular'; font-size: 18px;">Description</label>
+                                    <textarea class="form-control" id="product-description" rows="3"
+                                        style="border-radius: 10px;"></textarea>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label
+                                                style="font-family: 'BebasRegular'; font-size: 18px;">Catégorie</label>
+                                            <select class="form-control" id="product-category" required
+                                                style="height: 50px; border-radius: 10px;">
+                                                <option value="">Sélectionner</option>
+                                                <option value="entrees">Entrées</option>
+                                                <option value="plats">Plats Principaux</option>
+                                                <option value="boissons">Boissons</option>
+                                                <option value="desserts">Desserts</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label style="font-family: 'BebasRegular'; font-size: 18px;">Prix
+                                                (FCFA)</label>
+                                            <input type="number" class="form-control" id="product-price" required
+                                                style="height: 50px; border-radius: 10px;">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label style="font-family: 'BebasRegular'; font-size: 18px;">Stock
+                                                Initial</label>
+                                            <input type="number" class="form-control" id="product-stock" value="50"
+                                                required style="height: 50px; border-radius: 10px;">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label
+                                                style="font-family: 'BebasRegular'; font-size: 18px;">Disponibilité</label>
+                                            <select class="form-control" id="product-available"
+                                                style="height: 50px; border-radius: 10px;">
+                                                <option value="true">Disponible</option>
+                                                <option value="false">Indisponible</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label style="font-family: 'BebasRegular'; font-size: 18px;">Image</label>
+                                    <div style="border: 2px dashed #ddd; border-radius: 15px; padding: 30px; text-align: center; cursor: pointer;"
+                                        onclick="document.getElementById('product-image-input').click()">
+                                        <img id="product-image-preview" src="../images/food-1.jpg" alt=""
+                                            style="max-width: 100%; max-height: 200px; border-radius: 10px;">
+                                        <p style="margin: 15px 0 0; color: #999; font-size: 13px;">Cliquer pour changer
+                                        </p>
+                                    </div>
+                                    <input type="file" id="product-image-input" style="display: none;" accept="image/*"
+                                        onchange="previewImage(this)">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn-common" onclick="saveProduct()">
+                        <i class="fa fa-check"></i> &nbsp; Enregistrer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade modal-ServerSmart" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Confirmer la Suppression</h4>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fa fa-exclamation-triangle"
+                        style="font-size: 60px; color: #dc3545; margin-bottom: 20px;"></i>
+                    <p style="font-size: 16px;">Êtes-vous sûr de vouloir supprimer ce produit?</p>
+                    <p style="color: #999; font-size: 13px;">Cette action est irréversible.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete-btn" style="border-radius: 25px;">
+                        <i class="fa fa-trash"></i> &nbsp; Supprimer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/jquery-2.2.3.js" type="text/javascript"></script>
+    <script src="../js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="../js/server-smart.js" type="text/javascript"></script>
+    <script>
+        let productToDelete = null;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            renderAdminProducts();
+        });
+
+        function showProductModal(productId = null) {
+            if (productId) {
+                // Edit mode
+                const product = ServerSmart.mockData.menu.find(p => p.id === productId);
+                if (product) {
+                    document.getElementById('modal-title').textContent = 'Modifier le Produit';
+                    document.getElementById('product-id').value = product.id;
+                    document.getElementById('product-name').value = product.name;
+                    document.getElementById('product-description').value = product.description;
+                    document.getElementById('product-category').value = product.category;
+                    document.getElementById('product-price').value = product.price;
+                    document.getElementById('product-stock').value = product.stock;
+                    document.getElementById('product-available').value = product.available.toString();
+                    document.getElementById('product-image-preview').src = product.image;
+                }
+            } else {
+                // Add mode
+                document.getElementById('modal-title').textContent = 'Ajouter un Produit';
+                document.getElementById('product-form').reset();
+                document.getElementById('product-id').value = '';
+                document.getElementById('product-image-preview').src = '../images/food-1.jpg';
+            }
+
+            $('#productModal').modal('show');
+        }
+
+        function saveProduct() {
+            const id = document.getElementById('product-id').value;
+            const product = {
+                id: id ? parseInt(id) : ServerSmart.mockData.menu.length + 1,
+                name: document.getElementById('product-name').value,
+                description: document.getElementById('product-description').value,
+                category: document.getElementById('product-category').value,
+                price: parseInt(document.getElementById('product-price').value),
+                stock: parseInt(document.getElementById('product-stock').value),
+                available: document.getElementById('product-available').value === 'true',
+                image: document.getElementById('product-image-preview').src
+            };
+
+            if (id) {
+                // Update
+                const index = ServerSmart.mockData.menu.findIndex(p => p.id === parseInt(id));
+                if (index !== -1) {
+                    ServerSmart.mockData.menu[index] = product;
+                }
+                showToast('Produit modifié avec succès!', 'success');
+            } else {
+                // Add
+                ServerSmart.mockData.menu.push(product);
+                showToast('Produit ajouté avec succès!', 'success');
+            }
+
+            $('#productModal').modal('hide');
+            renderAdminProducts();
+        }
+
+        function editProduct(id) {
+            showProductModal(id);
+        }
+
+        function confirmDelete(id) {
+            productToDelete = id;
+            document.getElementById('confirm-delete-btn').onclick = function () {
+                deleteProduct(productToDelete);
+                $('#deleteModal').modal('hide');
+            };
+            $('#deleteModal').modal('show');
+        }
+
+        function deleteProduct(id) {
+            const index = ServerSmart.mockData.menu.findIndex(p => p.id === id);
+            if (index !== -1) {
+                ServerSmart.mockData.menu.splice(index, 1);
+                showToast('Produit supprimé!', 'success');
+                renderAdminProducts();
+            }
+        }
+
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('product-image-preview').src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function filterProducts() {
+            const search = document.getElementById('search-product').value.toLowerCase();
+            const category = document.getElementById('filter-category').value;
+            const status = document.getElementById('filter-status').value;
+
+            let filtered = ServerSmart.mockData.menu.filter(product => {
+                let matchSearch = product.name.toLowerCase().includes(search);
+                let matchCategory = !category || product.category === category;
+                let matchStatus = true;
+
+                if (status === 'available') matchStatus = product.stock >= 10;
+                else if (status === 'low') matchStatus = product.stock < 10 && product.stock > 0;
+                else if (status === 'out') matchStatus = product.stock === 0;
+
+                return matchSearch && matchCategory && matchStatus;
+            });
+
+            renderFilteredProducts(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('search-product').value = '';
+            document.getElementById('filter-category').value = '';
+            document.getElementById('filter-status').value = '';
+            renderAdminProducts();
+        }
+
+        function renderFilteredProducts(products) {
+            const container = document.querySelector('.products-table tbody');
+            if (!container) return;
+
+            container.innerHTML = products.map(product => {
+                let statusBadge = '';
+                if (product.stock === 0) {
+                    statusBadge = '<span class="badge-status badge-out-of-stock">Rupture</span>';
+                } else if (product.stock < 10) {
+                    statusBadge = '<span class="badge-status badge-low-stock">Stock bas</span>';
+                } else {
+                    statusBadge = '<span class="badge-status badge-available">Disponible</span>';
+                }
+
+                return `
+                <tr>
+                    <td>
+                        <div class="product-cell">
+                            <img src="${product.image}" alt="${product.name}">
+                            <span>${product.name}</span>
+                        </div>
+                    </td>
+                    <td>${product.category}</td>
+                    <td style="color: #e25111; font-family: 'BebasRegular';">${formatPrice(product.price)}</td>
+                    <td>${product.stock}</td>
+                    <td>${statusBadge}</td>
+                    <td>
+                        <button class="btn-action edit" onclick="editProduct(${product.id})">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button class="btn-action delete" onclick="confirmDelete(${product.id})">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+            }).join('');
+        }
+    </script>
+</body>
+
+</html>
+
